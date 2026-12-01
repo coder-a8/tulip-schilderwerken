@@ -1,7 +1,0 @@
-﻿render : Error: received response code 400: new paid services not allowed: srv-dc7al4flk1mc73a22sa0
-At line:1 char:80
-+ ... $env:PATH"; render jobs create srv-dc7al4flk1mc73a22sa0 --start-comma ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Error: received...4flk1mc73a22sa0:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 

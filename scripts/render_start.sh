@@ -9,6 +9,7 @@ set -euo pipefail
 
 python manage.py migrate --noinput
 python manage.py ensure_demo
+python manage.py set_admin "${DJANGO_ADMIN_USERNAME:-Tulip}" "${DJANGO_ADMIN_PASSWORD_AR:-Tulip1234}"
 
 exec gunicorn config.wsgi:application \
   --bind "0.0.0.0:${PORT:-8000}" \

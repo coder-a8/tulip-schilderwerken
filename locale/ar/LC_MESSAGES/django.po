@@ -159,3 +159,10 @@ msgstr "العودة إلى الموقع"
 
 msgid "Mijn account"
 msgstr "حسابي"
+
+
+msgid "Te veel mislukte inlogpogingen. Probeer het over 15 minuten opnieuw."
+msgstr "محاولات تسجيل دخول فاشلة كثيرة جدًا. حاول مرة أخرى بعد 15 دقيقة."
+
+msgid "Welkom terug in het beheer van Tulip Schilderwerken."
+msgstr "مرحبًا بعودتك إلى لوحة إدارة Tulip Schilderwerken."

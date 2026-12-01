@@ -6,6 +6,7 @@ from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
 from dashboard.forms import StyledAuthenticationForm, StyledPasswordChangeForm
@@ -21,13 +22,20 @@ class ThrottledLoginView(auth_views.LoginView):
     redirect_authenticated_user = True
     authentication_form = StyledAuthenticationForm
 
+    def _client_ip(self, request):
+        forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
+        if forwarded:
+            # Render/proxy stuurt "client, proxy1, ..."; neem de eerste.
+            return forwarded.split(",")[0].strip()
+        return request.META.get("REMOTE_ADDR", "unknown")
+
     def dispatch(self, request, *args, **kwargs):
-        self.attempt_key = f"login-attempts:{request.META.get('REMOTE_ADDR', 'unknown')}"
+        self.attempt_key = f"login-attempts:{self._client_ip(request)}"
         if request.method == "POST" and cache.get(self.attempt_key, 0) >= LOGIN_MAX_ATTEMPTS:
             form = self.get_form()
             form.add_error(
                 None,
-                "Te veel mislukte inlogpogingen. Probeer het over 15 minuten opnieuw.",
+                _("Te veel mislukte inlogpogingen. Probeer het over 15 minuten opnieuw."),
             )
             return self.render_to_response(self.get_context_data(form=form))
         return super().dispatch(request, *args, **kwargs)
@@ -43,13 +51,13 @@ class ThrottledLoginView(auth_views.LoginView):
         if attempts >= LOGIN_MAX_ATTEMPTS:
             form.add_error(
                 None,
-                "Te veel mislukte inlogpogingen. Probeer het over 15 minuten opnieuw.",
+                _("Te veel mislukte inlogpogingen. Probeer het over 15 minuten opnieuw."),
             )
         return super().form_invalid(form)
 
     def form_valid(self, form):
         cache.delete(self.attempt_key)
-        messages.success(self.request, "Welkom terug in het beheer van Tulip Schilderwerken.")
+        messages.success(self.request, _("Welkom terug in het beheer van Tulip Schilderwerken."))
         return super().form_valid(form)
 
 

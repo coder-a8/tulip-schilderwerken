@@ -26,3 +26,9 @@ Thumbs.db
 
 # Tijdelijk
 testout.txt
+pg.json
+deploy.json
+*.local
+
+# Lokale hulpbestanden / secrets
+.render/

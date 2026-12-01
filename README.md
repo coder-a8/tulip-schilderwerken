@@ -262,6 +262,19 @@ Render Postgres-database. Er staat een kant-en-klare `render.yaml` in de root.
 - **Env-vars**: `DJANGO_DEBUG=0`, `DJANGO_SECURE_SSL=1`,
   `DJANGO_SERVE_MEDIA=1`, `DJANGO_SECRET_KEY=<lang en willekeurig>`,
   `DJANGO_ADMIN_PASSWORD=<sterk wachtwoord>` en `PYTHON_VERSION=3.12.1`.
+- **Git-toegang**: Render moet de repository kunnen ophalen. Koppel in het
+  Render Dashboard uw GitHub-account, of installeer de Render GitHub App op
+  de repository, of gebruik een publieke repository. Maak de repository
+  daarna zo nodig weer privé; houd demo- en geheime bestanden uit git.
+- **CLI-route**: met de Render CLI (`render login`, `render workspace set`,
+  `render postgres create`, `render services create`) kunt u hetzelfde
+  automatiseren; `render blueprints validate render.yaml` controleert de
+  blueprint.
+
+### Testomgeving
+
+Deze code is getest op Render (gratis plan). Uitrolscript:
+`scripts/render_start.sh`. Healthcheck: `/healthz` (retourneert `ok`).
 
 ### Wat u moet weten over het gratis plan
 

@@ -25,6 +25,46 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Op telefoons mogen kaarten, grids en flex-items niet breder worden dan
+     hun kolom. Zonder dit kan lange inhoud (bijv. lange Nederlandse woorden
+     of een formulierveld) elementen breder maken dan het scherm. */
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  /* Lange woorden breken af in plaats van de kaart breder te maken. */
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  li,
+  td,
+  th,
+  a,
+  button {
+    overflow-wrap: break-word;
+  }
+
+  /* Afbeeldingen en iconen krimpen nooit uit hun kaart. */
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  /* Formuliervelden krimpen nooit breder dan hun kaart. */
+  input,
+  textarea,
+  select {
+    max-width: 100%;
+  }
+
   body {
     @apply bg-canvas font-sans text-ink antialiased;
   }
@@ -111,7 +151,7 @@
   }
 
   .form-textarea {
-    @apply min-h-[110px] resize-y;
+    @apply min-h-[110px] w-full resize-y;
   }
 
   .form-select {

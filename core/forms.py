@@ -36,6 +36,13 @@ class MultipleFileField(forms.FileField):
         return [super().clean(item, initial) for item in data]
 
 
+def _add_widget_class(field, cls):
+    widget = field.widget
+    current = widget.attrs.get("class", "")
+    if cls not in current.split():
+        widget.attrs["class"] = (current + " " + cls).strip()
+
+
 class QuoteForm(forms.Form):
     name = forms.CharField(
         label="Naam",
@@ -121,6 +128,25 @@ class QuoteForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Zorg dat elk veld het juiste, breedte-beperkende styling krijgt, zodat
+        # kaarten op telefoons niet breder worden dan het scherm.
+        for field in self.fields.values():
+            widget = field.widget
+            if isinstance(widget, forms.HiddenInput):
+                continue
+            if isinstance(widget, forms.CheckboxInput):
+                _add_widget_class(field, "form-checkbox")
+                continue
+            if isinstance(widget, forms.FileInput):
+                continue
+            if isinstance(widget, forms.Select):
+                _add_widget_class(field, "form-select")
+                continue
+            if isinstance(widget, forms.Textarea):
+                _add_widget_class(field, "form-input")
+                _add_widget_class(field, "form-textarea")
+                continue
+            _add_widget_class(field, "form-input")
         if not self.is_bound:
             self.fields["form_token"].initial = signing.dumps(
                 int(time.time()), salt=FORM_TOKEN_SALT

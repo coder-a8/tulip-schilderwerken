@@ -35,7 +35,7 @@ class Command(BaseCommand):
         call_command(
             "seed_demo",
             demo_leads=True,
-            password=os.environ.get("DJANGO_ADMIN_PASSWORD", "TulipGroningen2026!"),
+            password=os.environ.get("DJANGO_ADMIN_PASSWORD", "Tulip1234"),
             stdout=self.stdout,
             stderr=self.stderr,
         )

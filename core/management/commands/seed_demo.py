@@ -8,6 +8,8 @@ Usage:
 from datetime import timedelta
 from pathlib import Path
 
+import os
+
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
@@ -396,8 +398,8 @@ class Command(BaseCommand):
         )
         parser.add_argument(
             "--password",
-            default="TulipGroningen2026!",
-            help="Wachtwoord voor het account 'admin' bij de eerste keer aanmaken.",
+            default="Tulip1234",
+            help="Wachtwoord voor het account bij de eerste keer aanmaken.",
         )
 
     def handle(self, *args, **options):
@@ -496,10 +498,11 @@ class Command(BaseCommand):
             FAQ.objects.create(sort_order=index * 10, **data)
 
     # --------------------------------------------------------------- admin
-    def _create_admin(self, password):
+    def _create_admin(self, password, username=None):
         User = get_user_model()
+        username = username or os.environ.get("DJANGO_ADMIN_USERNAME", "Tulip")
         user, created = User.objects.get_or_create(
-            username="admin",
+            username=username,
             defaults={
                 "email": "info@tulipschilderwerken.nl",
                 "first_name": "Beheerder",
@@ -520,9 +523,9 @@ class Command(BaseCommand):
         if changed:
             user.save()
         if created:
-            self.stdout.write("  Beheerdersaccount 'admin' aangemaakt.")
+            self.stdout.write(f"  Beheerdersaccount '{username}' aangemaakt.")
         else:
-            self.stdout.write("  Bestaand account 'admin' gevonden; wachtwoord ongewijzigd.")
+            self.stdout.write(f"  Bestaand account '{username}' gevonden; wachtwoord ongewijzigd.")
 
     # --------------------------------------------------------------- leads
     def _seed_leads(self, reset=False):

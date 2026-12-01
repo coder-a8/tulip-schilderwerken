@@ -1,0 +1,8 @@
+<div class="{% if full %}sm:col-span-2{% endif %}">
+  <label for="{{ field.id_for_label }}" class="form-label">
+    {{ field.label }}{% if field.field.required %} <span class="text-tulip">*</span>{% endif %}
+  </label>
+  {{ field }}
+  {% if field.help_text %}<p class="form-help">{{ field.help_text }}</p>{% endif %}
+  {% for error in field.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+</div>

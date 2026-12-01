@@ -1,0 +1,15 @@
+{
+  "name": "tulip-schilderwerken",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tulip Schilderwerken - website en beheeromgeving",
+  "scripts": {
+    "build:css": "tailwindcss -i ./static/src/input.css -o ./static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./static/src/input.css -o ./static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.2.5",
+    "@fontsource-variable/inter": "^5.2.5",
+    "tailwindcss": "^3.4.17"
+  }
+}

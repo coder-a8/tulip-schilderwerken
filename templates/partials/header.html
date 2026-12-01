@@ -1,0 +1,73 @@
+{% load tulip %}
+<div class="bg-ink text-white/85">
+  <div class="container-x flex h-10 items-center justify-between gap-4 text-[11px] sm:text-xs">
+    <div class="hidden items-center gap-5 sm:flex">
+      <a href="{{ site.phone_href }}" class="inline-flex items-center gap-1.5 transition hover:text-white">
+        {% icon "phone" "h-3.5 w-3.5" %} {{ site.phone }}
+      </a>
+      <a href="{{ site.email_href }}" class="inline-flex items-center gap-1.5 transition hover:text-white">
+        {% icon "mail" "h-3.5 w-3.5" %} {{ site.email }}
+      </a>
+    </div>
+    {% if site.announcement_active and site.announcement_text %}
+      <p class="flex min-w-0 items-center gap-2 text-tulip-200">
+        {% icon "percent" "h-3.5 w-3.5 shrink-0" %}
+        <span class="truncate">{{ site.announcement_text }}</span>
+      </p>
+    {% else %}
+      <p class="flex items-center gap-2 text-white/60">
+        {% icon "pin" "h-3.5 w-3.5" %} Binnenschilderwerk in Groningen
+      </p>
+    {% endif %}
+    {% if whatsapp_url %}
+      <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex shrink-0 items-center gap-1.5 text-white transition hover:text-trust-100">
+        {% icon "whatsapp" "h-3.5 w-3.5" %} <span class="hidden xs:inline sm:inline">WhatsApp</span>
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<header data-site-header class="sticky top-0 z-40 border-b border-line/80 bg-canvas/90 backdrop-blur transition-shadow">
+  <div class="container-x flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
+    {% include "partials/logo.html" %}
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Hoofdnavigatie">
+      <a href="{% url 'home' %}#diensten" class="nav-link">Diensten</a>
+      <a href="{% url 'home' %}#aanbiedingen" class="nav-link">Aanbiedingen</a>
+      <a href="{% url 'home' %}#werkwijze" class="nav-link">Werkwijze</a>
+      <a href="{% url 'home' %}#projecten" class="nav-link">Projecten</a>
+      <a href="{% url 'home' %}#werkgebied" class="nav-link">Werkgebied</a>
+      <a href="{% url 'home' %}#faq" class="nav-link">FAQ</a>
+    </nav>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a href="{{ site.phone_href }}" class="inline-flex items-center gap-2 px-2 text-sm font-semibold text-slateink transition hover:text-tulip">
+        {% icon "phone" "h-4 w-4" %} {{ site.phone }}
+      </a>
+      <a href="{% url 'home' %}#offerte" class="btn btn-primary">Gratis offerte {% icon "arrow-right" "h-4 w-4" %}</a>
+    </div>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <a href="{% url 'home' %}#offerte" class="btn btn-primary px-4 py-2.5 text-xs">Gratis offerte</a>
+      <button type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink" aria-label="Menu openen">
+        {% icon "menu" "h-5 w-5" %}
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" data-nav-menu class="hidden border-t border-line bg-canvas lg:hidden">
+    <nav class="container-x grid gap-1 py-4" aria-label="Mobiele navigatie">
+      <a href="{% url 'home' %}#diensten" class="rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-white">Diensten</a>
+      <a href="{% url 'home' %}#aanbiedingen" class="rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-white">Aanbiedingen</a>
+      <a href="{% url 'home' %}#werkwijze" class="rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-white">Werkwijze</a>
+      <a href="{% url 'home' %}#projecten" class="rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-white">Projecten</a>
+      <a href="{% url 'home' %}#reviews" class="rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-white">Reviews</a>
+      <a href="{% url 'home' %}#werkgebied" class="rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-white">Werkgebied</a>
+      <a href="{% url 'home' %}#faq" class="rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-white">FAQ</a>
+      <div class="mt-2 flex gap-2">
+        <a href="{{ site.phone_href }}" class="btn btn-secondary flex-1">{% icon "phone" "h-4 w-4" %} Bel direct</a>
+        {% if whatsapp_url %}<a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-whatsapp flex-1">{% icon "whatsapp" "h-4 w-4" %} WhatsApp</a>{% endif %}
+      </div>
+    </nav>
+  </div>
+</header>

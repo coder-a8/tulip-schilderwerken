@@ -1,0 +1,46 @@
+{% extends "dashboard/base.html" %}
+{% load tulip %}
+
+{% block title %}Veelgestelde vragen – {{ site.company_name }}{% endblock %}
+{% block page_heading %}Veelgestelde vragen{% endblock %}
+
+{% block content %}
+<div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+  <p class="max-w-lg text-sm text-muted">Vragen en antwoorden in het FAQ-accordeon op de homepage.</p>
+  <a href="{% url 'faq_create' %}" class="btn btn-primary text-xs">{% icon "plus" "h-4 w-4" %} Nieuwe vraag</a>
+</div>
+
+{% if faqs %}
+  <section class="mt-6 overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+    <div class="divide-y divide-line">
+      {% for faq in faqs %}
+        <div class="flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:gap-4 sm:p-5">
+          <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-canvas text-xs font-bold text-muted">{{ forloop.counter|stringformat:"02d" }}</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <p class="font-semibold text-ink">{{ faq.question }}</p>
+              <span class="badge {% if faq.is_active %}bg-trust-50 text-trust-700 ring-trust-100{% else %}bg-canvas text-muted ring-line{% endif %}">{% if faq.is_active %}Zichtbaar{% else %}Verborgen{% endif %}</span>
+            </div>
+            <p class="mt-1 line-clamp-2 text-xs leading-5 text-muted">{{ faq.answer }}</p>
+          </div>
+          <div class="flex shrink-0 items-center gap-1 self-end sm:self-start">
+            <form method="post" action="{% url 'faq_move' faq.pk 'up' %}">{% csrf_token %}<button type="submit" class="btn btn-ghost h-8 w-8 p-0" aria-label="Omhoog">{% icon "chevron-up" "h-4 w-4" %}</button></form>
+            <form method="post" action="{% url 'faq_move' faq.pk 'down' %}">{% csrf_token %}<button type="submit" class="btn btn-ghost h-8 w-8 p-0" aria-label="Omlaag">{% icon "chevron-down" "h-4 w-4" %}</button></form>
+            <form method="post" action="{% url 'faq_toggle' faq.pk %}">{% csrf_token %}<button type="submit" class="btn btn-ghost h-8 px-2 text-xs">{% if faq.is_active %}Verbergen{% else %}Tonen{% endif %}</button></form>
+            <a href="{% url 'faq_update' faq.pk %}" class="btn btn-secondary h-8 px-3 text-xs">Bewerken</a>
+            <a href="{% url 'faq_delete' faq.pk %}" class="btn btn-ghost h-8 px-2 text-xs text-red-600 hover:bg-red-50">Verwijderen</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% include "dashboard/partials/pagination.html" %}
+  </section>
+{% else %}
+  <div class="mt-6 rounded-2xl border border-dashed border-line bg-white px-5 py-16 text-center">
+    <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-canvas text-muted">{% icon "help" "h-7 w-7" %}</span>
+    <p class="mt-4 text-sm font-semibold text-ink">Nog geen vragen</p>
+    <p class="mt-1 text-xs text-muted">Beantwoord de vragen die klanten het vaakst stellen.</p>
+    <a href="{% url 'faq_create' %}" class="btn btn-primary mt-4 text-xs">Eerste vraag toevoegen</a>
+  </div>
+{% endif %}
+{% endblock %}

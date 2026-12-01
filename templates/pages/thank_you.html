@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load tulip %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-hero-glow py-20 lg:py-28">
+  <div class="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-trust/10 blur-3xl"></div>
+  <div class="container-x relative max-w-3xl text-center">
+    <span class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-trust-50 text-trust">
+      {% icon "check" "h-8 w-8" %}
+    </span>
+    <p class="eyebrow mt-7 justify-center">Aanvraag ontvangen</p>
+    <h1 class="mt-3 text-display-lg text-ink">Bedankt voor uw aanvraag</h1>
+    <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-muted">
+      Uw bericht is goed bij ons binnen. We bekijken uw aanvraag en nemen binnen één werkdag contact met u op.
+      U ontvangt een gratis, vrijblijvende offerte.
+    </p>
+
+    <div class="mt-9 grid gap-4 text-left sm:grid-cols-3">
+      <div class="rounded-2xl border border-line bg-white p-5 shadow-card">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-tulip-50 text-tulip">{% icon "clock" "h-5 w-5" %}</span>
+        <p class="mt-3 text-sm font-semibold text-ink">Binnen 24 uur</p>
+        <p class="mt-1 text-xs leading-5 text-muted">U ontvangt een reactie van een van onze vakmensen.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-5 shadow-card">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-tulip-50 text-tulip">{% icon "phone" "h-5 w-5" %}</span>
+        <p class="mt-3 text-sm font-semibold text-ink">Liever bellen?</p>
+        <p class="mt-1 text-xs leading-5 text-muted">
+          <a href="{{ site.phone_href }}" class="font-semibold text-tulip hover:underline">{{ site.phone }}</a>
+        </p>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-5 shadow-card">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-tulip-50 text-tulip">{% icon "shield" "h-5 w-5" %}</span>
+        <p class="mt-3 text-sm font-semibold text-ink">Veilig &amp; vertrouwelijk</p>
+        <p class="mt-1 text-xs leading-5 text-muted">Uw gegevens worden alleen voor deze aanvraag gebruikt.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="{% url 'home' %}" class="btn btn-primary">Terug naar de homepage {% icon "arrow-right" "h-4 w-4" %}</a>
+      {% if whatsapp_url %}
+        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-whatsapp">{% icon "whatsapp" "h-4 w-4" %} Stuur ons een WhatsApp</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

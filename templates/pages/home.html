@@ -1,0 +1,514 @@
+{% extends "base.html" %}
+{% load static tulip %}
+
+{% block head_extra %}
+  {% if site.hero_image %}<link rel="preload" as="image" href="{{ site.hero_image.url }}" fetchpriority="high">{% endif %}
+  <script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<!-- Hero ------------------------------------------------------------------ -->
+<section class="relative overflow-hidden bg-hero-glow">
+  <div class="container-x grid items-center gap-12 pb-20 pt-10 lg:grid-cols-[1.02fr,0.98fr] lg:gap-14 lg:pb-28 lg:pt-16">
+    <div class="max-w-xl">
+      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-xs font-medium text-slateink shadow-sm">
+        <span class="h-1.5 w-1.5 rounded-full bg-trust"></span>
+        {{ site.hero_kicker }}
+      </p>
+      <h1 class="mt-5 text-display-xl text-ink">{{ site.hero_title|accent:site.hero_highlight }}</h1>
+      <p class="mt-5 text-base leading-7 text-muted sm:text-lg sm:leading-8">{{ site.hero_subtitle }}</p>
+
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <a href="#offerte" class="btn btn-primary btn-lg">
+          Vraag vrijblijvend een offerte aan
+          {% icon "arrow-right" "h-4 w-4" %}
+        </a>
+        <a href="{{ site.phone_href }}" class="btn btn-secondary btn-lg">
+          {% icon "phone" "h-4 w-4" %} Bel direct
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+        <a href="#reviews" class="inline-flex items-center gap-2.5 rounded-full border border-line bg-white/70 py-1.5 pl-2 pr-3.5 shadow-sm">
+          <span class="flex -space-x-2">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-tulip-100 text-[0.65rem] font-bold text-tulip-700 ring-2 ring-white">S</span>
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-trust-100 text-[0.65rem] font-bold text-trust-700 ring-2 ring-white">M</span>
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-sand text-[0.65rem] font-bold text-slateink ring-2 ring-white">I</span>
+          </span>
+          <span class="flex items-center gap-1 font-semibold text-ink">
+            {{ site.rating_display }}/5
+            <span class="flex text-amber-400" aria-hidden="true">
+              {% for i in "12345"|make_list %}{% icon "star" "h-3.5 w-3.5 fill-current" %}{% endfor %}
+            </span>
+          </span>
+          <span class="text-xs text-muted">op Google</span>
+        </a>
+        <span class="inline-flex items-center gap-2 text-sm font-medium text-trust-700">
+          {% icon "percent" "h-4 w-4" %} 9% BTW bij woningen ouder dan 2 jaar
+        </span>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-xl lg:max-w-none">
+      <div class="absolute -right-4 -top-4 hidden h-24 w-24 rounded-full bg-tulip/10 blur-2xl sm:block"></div>
+      <div class="relative overflow-hidden rounded-4xl border border-white/60 bg-sand shadow-float">
+        {% if site.hero_image %}
+          {% picture site.hero_image site.hero_image_alt sizes="(min-width: 1024px) 46vw, 100vw" css="h-full w-full object-cover aspect-[4/3]" loading="eager" fetchpriority="high" %}
+        {% else %}
+          <div class="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-sand via-canvas to-tulip-50">
+            <div class="text-center">
+              {% include "partials/logo.html" %}
+              <p class="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-muted">Binnenschilderwerk in Groningen</p>
+            </div>
+          </div>
+        {% endif %}
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/25 to-transparent"></div>
+      </div>
+
+      <div class="absolute -bottom-5 left-4 right-4 flex items-center gap-3 rounded-2xl border border-line bg-white p-3.5 shadow-float sm:left-6 sm:right-auto sm:w-[19rem]">
+        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-trust-50 text-trust-700">
+          {% icon "clock" "h-5 w-5" %}
+        </span>
+        <div>
+          <p class="text-sm font-semibold text-ink">Offerte binnen 24 uur</p>
+          <p class="text-xs text-muted">Vrijblijvend en zonder verplichtingen</p>
+        </div>
+      </div>
+
+      <div class="absolute -right-2 top-5 hidden rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-float sm:block">
+        <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted">Vakkundig</p>
+        <p class="mt-0.5 font-display text-lg text-ink">Sigma &amp; Sikkens</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Value bar ------------------------------------------------------------- -->
+<section class="relative z-10 bg-canvas">
+  <div class="container-x -mt-12 lg:-mt-14">
+    <div class="grid overflow-hidden rounded-3xl border border-line bg-white shadow-card sm:grid-cols-2 lg:grid-cols-4">
+      {% for prop in value_props %}
+        <div class="flex gap-3.5 border-line p-5 sm:p-6 lg:border-r lg:last:border-r-0 [&:nth-child(-n+2)]:border-b sm:[&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tulip-50 text-tulip">
+            {% icon prop.icon "h-5 w-5" %}
+          </span>
+          <div>
+            <p class="text-sm font-semibold text-ink">{{ prop.title }}</p>
+            <p class="mt-1 text-xs leading-5 text-muted">{{ prop.text }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Offers ---------------------------------------------------------------- -->
+<section id="aanbiedingen" class="scroll-mt-28 py-20 lg:py-24">
+  <div class="container-x">
+    <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <div class="max-w-2xl">
+        <p class="eyebrow">{% icon "tag" "h-3.5 w-3.5" %} Actuele acties &amp; voordeel</p>
+        <h2 class="mt-3 text-display-lg text-ink">Voordelig laten schilderen</h2>
+        <p class="mt-4 text-base leading-7 text-muted">Professioneel binnenschilderwerk hoeft niet duur te zijn. Bekijk de actuele voordelen en vraag vrijblijvend een offerte aan.</p>
+      </div>
+      <a href="#offerte" class="inline-flex items-center gap-2 text-sm font-semibold text-tulip hover:text-tulip-700">
+        Bereken uw voordeel {% icon "arrow-right" "h-4 w-4" %}
+      </a>
+    </div>
+
+    <div class="mt-9 grid gap-5 lg:grid-cols-3">
+      {% for offer in offers %}
+        <article class="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:shadow-float">
+          <div class="flex items-start justify-between gap-4">
+            <span class="badge bg-tulip-50 text-tulip-700 ring-tulip-200">{{ offer.badge|default:"Voordeel" }}</span>
+            {% if offer.valid_until %}
+              <span class="text-[0.7rem] text-muted">t/m {{ offer.valid_until|date:"j M Y" }}</span>
+            {% else %}
+              <span class="text-[0.7rem] font-medium text-trust-700">Altijd geldig</span>
+            {% endif %}
+          </div>
+          <h3 class="mt-5 text-xl leading-snug text-ink">{{ offer.title }}</h3>
+          <p class="mt-2.5 flex-1 text-sm leading-6 text-muted">{{ offer.description|truncatewords:32 }}</p>
+          <a href="#offerte" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-tulip hover:text-tulip-700">
+            Offerte aanvragen {% icon "arrow-up-right" "h-4 w-4 transition group-hover:translate-x-0.5" %}
+          </a>
+        </article>
+      {% empty %}
+        <article class="flex flex-col rounded-3xl border border-tulip-200 bg-tulip-50 p-6 lg:col-span-3">
+          <span class="badge bg-white text-tulip-700 ring-tulip-200">9% BTW</span>
+          <h3 class="mt-4 text-xl text-ink">Altijd 9% BTW op arbeidsloon</h3>
+          <p class="mt-2 max-w-2xl text-sm leading-6 text-tulip-900">Voor woningen ouder dan twee jaar geldt het verlaagde btw-tarief op schilderwerk. Wij rekenen dit automatisch voor u uit in de offerte.</p>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="mt-6 flex flex-col gap-4 rounded-3xl bg-navy-fade p-6 text-white sm:flex-row sm:items-center sm:justify-between lg:p-7">
+      <div class="flex items-start gap-4">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-tulip-200">{% icon "percent" "h-5 w-5" %}</span>
+        <div>
+          <p class="font-display text-xl">9% BTW op arbeidsloon</p>
+          <p class="mt-1 text-sm leading-6 text-white/60">Voor woningen ouder dan 2 jaar. Wij verwerken dit automatisch in uw offerte en factuur.</p>
+        </div>
+      </div>
+      <a href="#offerte" class="btn btn-primary shrink-0">Check uw voordeel</a>
+    </div>
+  </div>
+</section>
+
+<!-- Services -------------------------------------------------------------- -->
+<section id="diensten" class="scroll-mt-28 bg-sand/50 py-20 lg:py-24">
+  <div class="container-x">
+    <div class="max-w-2xl">
+      <p class="eyebrow">{% icon "roller" "h-3.5 w-3.5" %} Wat wij binnen schilderen</p>
+      <h2 class="mt-3 text-display-lg text-ink">Eén team voor uw hele interieur</h2>
+      <p class="mt-4 text-base leading-7 text-muted">Van een enkele wand tot een complete woning. We werken netjes, denken mee over kleur en leveren werk waar u jaren van geniet.</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {% for service in services %}
+        <article class="group rounded-3xl border border-line bg-white p-6 shadow-card transition hover:border-tulip-200 lg:p-8">
+          <div class="flex items-start gap-4">
+            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tulip-50 text-tulip">
+              {% icon service.icon "h-6 w-6" %}
+            </span>
+            <div>
+              <h3 class="text-xl text-ink">{{ service.title }}</h3>
+              <p class="mt-2 text-sm leading-6 text-muted">{{ service.description }}</p>
+            </div>
+          </div>
+          <ul class="mt-5 grid gap-2.5 text-sm text-slateink sm:grid-cols-2">
+            {% for feature in service.feature_list %}
+              <li class="flex items-start gap-2">
+                {% icon "check" "mt-0.5 h-4 w-4 shrink-0 text-trust" %}
+                <span>{{ feature }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% empty %}
+        <p class="text-muted">Diensten worden op dit moment bijgewerkt.</p>
+      {% endfor %}
+    </div>
+
+    <div class="mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-white px-5 py-4 sm:flex-row sm:items-center">
+      <p class="text-sm text-muted"><span class="font-semibold text-ink">Niet zeker wat u nodig hebt?</span> We kijken graag vrijblijvend met u mee.</p>
+      <a href="#offerte" class="inline-flex items-center gap-2 text-sm font-semibold text-tulip hover:text-tulip-700">Vraag advies aan {% icon "arrow-right" "h-4 w-4" %}</a>
+    </div>
+  </div>
+</section>
+
+<!-- Process --------------------------------------------------------------- -->
+<section id="werkwijze" class="relative scroll-mt-28 overflow-hidden bg-ink py-20 text-white lg:py-24">
+  <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/5"></div>
+  <div class="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-tulip/10 blur-3xl"></div>
+  <div class="container-x relative">
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <p class="eyebrow eyebrow-dark">{% icon "sparkles" "h-3.5 w-3.5" %} Zo werkt Tulip Schilderwerken</p>
+        <h2 class="mt-3 text-display-lg text-white">Van eerste opname tot stralende oplevering</h2>
+        <p class="mt-4 max-w-xl text-base leading-7 text-white/60">Duidelijke afspraken, vaste aanspreekpunten en geen verrassingen achteraf. Zo houden we het overzichtelijk.</p>
+      </div>
+      <a href="#offerte" class="btn btn-primary shrink-0">Plan een vrijblijvende opname</a>
+    </div>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      {% for step in process_steps %}
+        <div class="relative border-t border-white/15 pt-6">
+          <span class="font-display text-4xl text-tulip/80">{{ step.number }}</span>
+          <h3 class="mt-3 text-lg text-white">{{ step.title }}</h3>
+          <p class="mt-2 text-sm leading-6 text-white/55">{{ step.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Projects -------------------------------------------------------------- -->
+<section id="projecten" class="scroll-mt-28 py-20 lg:py-24">
+  <div class="container-x">
+    <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+      <div class="max-w-2xl">
+        <p class="eyebrow">{% icon "image" "h-3.5 w-3.5" %} Recente projecten in Groningen</p>
+        <h2 class="mt-3 text-display-lg text-ink">Resultaat dat u kunt zien</h2>
+        <p class="mt-4 text-base leading-7 text-muted">Een selectie van ons binnenschilderwerk in de stad en omliggende dorpen.</p>
+      </div>
+      <p class="flex items-center gap-2 text-sm text-muted">
+        {% icon "pin" "h-4 w-4 text-tulip" %} Groningen, Haren, Meerstad en omgeving
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {% for project in projects %}
+        <article class="group overflow-hidden rounded-3xl border border-line bg-white shadow-card">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand">
+            {% if project.cover_image %}
+              {% picture project.cover_image project.cover_alt sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw" css="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" %}
+            {% else %}
+              <div class="flex h-full items-center justify-center bg-gradient-to-br from-sand to-tulip-50">
+                {% include "partials/logo.html" %}
+              </div>
+            {% endif %}
+            <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[0.7rem] font-semibold text-slateink shadow-sm">
+              {% icon "pin" "h-3 w-3 text-tulip" %} {{ project.location }}
+            </span>
+          </div>
+          <div class="p-5 lg:p-6">
+            <h3 class="text-lg leading-snug text-ink transition group-hover:text-tulip-700">{{ project.title }}</h3>
+            <p class="mt-2 line-clamp-2 text-sm leading-6 text-muted">{{ project.description }}</p>
+          </div>
+        </article>
+      {% empty %}
+        <p class="text-muted">Binnenkort verschijnen hier onze nieuwste projecten.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Reviews --------------------------------------------------------------- -->
+<section id="reviews" class="scroll-mt-28 bg-sand/60 py-20 lg:py-24">
+  <div class="container-x">
+    <div class="grid gap-8 lg:grid-cols-[0.7fr,1.3fr] lg:items-end">
+      <div>
+        <p class="eyebrow">{% icon "star" "h-3.5 w-3.5" %} Wat klanten zeggen</p>
+        <h2 class="mt-3 text-display-lg text-ink">Beoordeeld in Groningen</h2>
+        <p class="mt-4 text-base leading-7 text-muted">Persoonlijk contact, netjes werk en een afwerking die klopt. Dit zeggen onze klanten.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 rounded-3xl border border-line bg-white p-5 shadow-card sm:p-6">
+        <div class="flex items-center gap-4">
+          <p class="font-display text-4xl text-ink">{{ site.rating_display }}</p>
+          <div>
+            <div class="flex text-amber-400" aria-hidden="true">
+              {% for i in "12345"|make_list %}{% icon "star" "h-4 w-4 fill-current" %}{% endfor %}
+            </div>
+            <p class="mt-1 text-xs text-muted">Gemiddeld op Google</p>
+          </div>
+        </div>
+        <div class="h-10 w-px bg-line"></div>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-canvas text-[0.7rem] font-bold text-slateink">G</span>
+          <div>
+            <p class="font-semibold text-ink">{{ site.google_review_count }} reviews</p>
+            <p class="text-xs text-muted">Google Reviews</p>
+          </div>
+        </div>
+        <a href="#offerte" class="ml-auto inline-flex items-center gap-2 text-sm font-semibold text-tulip hover:text-tulip-700">Word de volgende {% icon "arrow-right" "h-4 w-4" %}</a>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {% for review in reviews %}
+        <figure class="flex h-full flex-col rounded-3xl border border-line bg-white p-6 shadow-card">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex text-amber-400" aria-label="{{ review.rating }} van 5 sterren">
+              {% for i in "12345"|make_list %}
+                <span class="{% if forloop.counter > review.rating %}opacity-25{% endif %}">{% icon "star" "h-4 w-4 fill-current" %}</span>
+              {% endfor %}
+            </div>
+            <span class="inline-flex items-center gap-1 rounded-full bg-canvas px-2 py-1 text-[0.65rem] font-semibold text-muted">
+              {% if review.source == "Google" %}<span class="font-bold text-slateink">G</span>{% endif %} {{ review.source }}
+            </span>
+          </div>
+          <blockquote class="mt-4 flex-1 text-sm leading-6 text-slateink">“{{ review.text }}”</blockquote>
+          <figcaption class="mt-5 flex items-center gap-3 border-t border-line pt-4">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-tulip-50 text-xs font-bold text-tulip-700">{{ review.initials }}</span>
+            <div>
+              <p class="text-sm font-semibold text-ink">{{ review.name }}</p>
+              <p class="text-xs text-muted">{{ review.location }}</p>
+            </div>
+          </figcaption>
+        </figure>
+      {% empty %}
+        <p class="text-muted">Reviews worden binnenkort toegevoegd.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FAQ ------------------------------------------------------------------- -->
+<section id="faq" class="scroll-mt-28 py-20 lg:py-24">
+  <div class="container-x grid gap-12 lg:grid-cols-[0.75fr,1.25fr]">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <p class="eyebrow">{% icon "help" "h-3.5 w-3.5" %} Veelgestelde vragen</p>
+      <h2 class="mt-3 text-display-lg text-ink">Goed om te weten</h2>
+      <p class="mt-4 text-base leading-7 text-muted">Staat uw vraag er niet bij? Bel of stuur een bericht, we denken graag mee.</p>
+      <div class="mt-7 rounded-3xl bg-ink p-6 text-white">
+        <p class="font-display text-xl">Liever even bellen?</p>
+        <p class="mt-2 text-sm leading-6 text-white/60">We nemen graag de tijd om uw klus te bespreken.</p>
+        <a href="{{ site.phone_href }}" class="mt-5 inline-flex items-center gap-2 text-base font-semibold text-tulip-200 hover:text-white">
+          {% icon "phone" "h-4 w-4" %} {{ site.phone }}
+        </a>
+        {% if whatsapp_url %}
+          <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="mt-3 flex items-center gap-2 text-sm text-white/70 hover:text-white">
+            {% icon "whatsapp" "h-4 w-4" %} Stuur een WhatsApp
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-line bg-white px-5 shadow-card sm:px-7">
+      {% for faq in faqs %}
+        <details class="group border-b border-line py-5 last:border-b-0" {% if forloop.first %}open{% endif %}>
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-5 text-left">
+            <span class="text-[0.95rem] font-semibold text-ink">{{ faq.question }}</span>
+            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-canvas text-muted transition group-open:rotate-45 group-open:bg-tulip-50 group-open:text-tulip">
+              {% icon "plus" "h-3.5 w-3.5" %}
+            </span>
+          </summary>
+          <div class="prose-nl mt-3 pr-8 text-sm">{{ faq.answer|linebreaks }}</div>
+        </details>
+      {% empty %}
+        <p class="py-6 text-sm text-muted">De veelgestelde vragen worden bijgewerkt.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Quote form ------------------------------------------------------------ -->
+<section id="offerte" class="relative scroll-mt-24 overflow-hidden bg-navy-fade py-20 text-white lg:py-24">
+  <div class="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-tulip/15 blur-3xl"></div>
+  <div class="container-x relative grid gap-12 lg:grid-cols-[0.85fr,1.15fr] lg:gap-16">
+    <div class="lg:pt-4">
+      <p class="eyebrow eyebrow-dark">{% icon "sparkles" "h-3.5 w-3.5" %} Gratis &amp; vrijblijvend</p>
+      <h2 class="mt-3 text-display-lg text-white">Vraag direct een gratis offerte aan</h2>
+      <p class="mt-4 max-w-lg text-base leading-7 text-white/60">Vertel ons kort wat u wilt laten schilderen. We nemen binnen één werkdag contact met u op en plannen indien gewenst een vrijblijvende opname.</p>
+
+      <ul class="mt-8 space-y-4 text-sm">
+        <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-trust/20 text-trust-100">{% icon "check" "h-3.5 w-3.5" %}</span><span><span class="font-semibold text-white">Reactie binnen 24 uur</span><span class="block text-white/50">Ook ’s avonds bereikbaar via WhatsApp.</span></span></li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-trust/20 text-trust-100">{% icon "check" "h-3.5 w-3.5" %}</span><span><span class="font-semibold text-white">9% BTW-voordeel</span><span class="block text-white/50">Automatisch verrekend bij woningen ouder dan 2 jaar.</span></span></li>
+        <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-trust/20 text-trust-100">{% icon "check" "h-3.5 w-3.5" %}</span><span><span class="font-semibold text-white">Geen verplichtingen</span><span class="block text-white/50">U beslist rustig of de offerte bij u past.</span></span></li>
+      </ul>
+
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="{{ site.phone_href }}" class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+          {% icon "phone" "h-4 w-4 text-tulip-200" %} {{ site.phone }}
+        </a>
+        {% if whatsapp_url %}
+          <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+            {% icon "whatsapp" "h-4 w-4 text-trust-100" %} WhatsApp
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-white p-5 text-ink shadow-float sm:p-7 lg:p-8">
+      <h3 class="font-display text-2xl text-ink">Vertel ons over uw klus</h3>
+      <p class="mt-1.5 text-sm text-muted">Velden met een <span class="text-tulip">*</span> zijn verplicht.</p>
+
+      {% if form.non_field_errors %}
+        <div class="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'home' %}" enctype="multipart/form-data" class="mt-6 space-y-4" data-loading-form>
+        {% csrf_token %}
+        {{ form.form_token }}
+        <div class="hidden" aria-hidden="true">{{ form.website }}</div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="{{ form.name.id_for_label }}" class="form-label">{{ form.name.label }} <span class="text-tulip">*</span></label>
+            {{ form.name }}
+            {% for error in form.name.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label for="{{ form.phone.id_for_label }}" class="form-label">{{ form.phone.label }} <span class="text-tulip">*</span></label>
+            {{ form.phone }}
+            {% for error in form.phone.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }} <span class="text-tulip">*</span></label>
+            {{ form.email }}
+            {% for error in form.email.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label for="{{ form.service_type.id_for_label }}" class="form-label">{{ form.service_type.label }}</label>
+            {{ form.service_type }}
+            {% for error in form.service_type.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-[1.4fr,0.6fr]">
+          <div>
+            <label for="{{ form.postal_code.id_for_label }}" class="form-label">{{ form.postal_code.label }} <span class="text-tulip">*</span></label>
+            {{ form.postal_code }}
+            {% for error in form.postal_code.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div>
+            <label for="{{ form.house_number.id_for_label }}" class="form-label">{{ form.house_number.label }} <span class="text-tulip">*</span></label>
+            {{ form.house_number }}
+            {% for error in form.house_number.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <label for="{{ form.message.id_for_label }}" class="form-label">{{ form.message.label }}</label>
+          {{ form.message }}
+          {% for error in form.message.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div>
+          <span class="form-label">{{ form.photos.label }}</span>
+          <div class="rounded-2xl border border-dashed border-line bg-canvas p-4 text-center transition hover:border-tulip">
+            <label for="{{ form.photos.id_for_label }}" class="flex cursor-pointer flex-col items-center gap-2">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-tulip shadow-sm">{% icon "camera" "h-5 w-5" %}</span>
+              <span class="text-sm font-medium text-ink">Kies foto's of sleep ze hierheen</span>
+              <span class="text-xs text-muted">Max. 5 foto's · JPG, PNG of WebP · max. 8 MB per foto</span>
+            </label>
+            {{ form.photos }}
+            <p data-photo-summary class="mt-2 break-words text-xs text-trust-700"></p>
+          </div>
+          {% for error in form.photos.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="rounded-2xl bg-canvas px-4 py-3.5">
+          <label for="{{ form.consent.id_for_label }}" class="flex cursor-pointer items-start gap-3 text-xs leading-5 text-slateink">
+            {{ form.consent }}
+            <span>{{ form.consent.label }}. <button type="button" data-open-privacy class="font-semibold text-tulip underline underline-offset-2">Lees de privacyverklaring</button>.</span>
+          </label>
+          {% for error in form.consent.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <button type="submit" data-submit-button data-loading-text="Versturen…" class="btn btn-primary btn-lg w-full">
+          Verstuur mijn aanvraag
+          {% icon "arrow-right" "h-4 w-4" %}
+        </button>
+        <p class="text-center text-[0.7rem] leading-5 text-muted">U ontvangt geen nieuwsbrief en uw gegevens worden niet gedeeld met derden.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Work area ------------------------------------------------------------- -->
+<section id="werkgebied" class="scroll-mt-28 bg-sand/60 py-20 lg:py-24">
+  <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr,1.2fr] lg:items-center">
+      <div>
+        <p class="eyebrow">{% icon "pin" "h-3.5 w-3.5" %} Werkgebied</p>
+        <h2 class="mt-3 text-display-lg text-ink">Schilderwerk in heel Groningen</h2>
+        <p class="mt-4 text-base leading-7 text-muted">We werken in de stad en in de omliggende dorpen. Twijfelt u of uw adres binnen ons werkgebied valt? Bel gerust, we denken mee.</p>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a href="{{ site.phone_href }}" class="btn btn-secondary">{% icon "phone" "h-4 w-4" %} {{ site.phone }}</a>
+          <a href="#offerte" class="btn btn-primary">Offerte aanvragen</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        {% for area in work_areas %}
+          <div class="flex items-center gap-2 rounded-2xl border border-line bg-white px-3.5 py-3 text-sm text-slateink shadow-sm">
+            {% icon "pin" "h-3.5 w-3.5 shrink-0 text-tulip" %}
+            <span>{{ area }}</span>
+          </div>
+        {% endfor %}
+        <div class="col-span-2 flex items-center gap-2 rounded-2xl border border-tulip-200 bg-tulip-50 px-3.5 py-3 text-sm font-medium text-tulip-800 sm:col-span-1">
+          {% icon "plus" "h-3.5 w-3.5 shrink-0" %}
+          <span>Uw buurt?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

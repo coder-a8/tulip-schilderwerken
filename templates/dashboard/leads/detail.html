@@ -1,0 +1,140 @@
+{% extends "dashboard/base.html" %}
+{% load tulip humanize %}
+
+{% block title %}{{ lead.name }} – Aanvraag – {{ site.company_name }}{% endblock %}
+{% block page_heading %}Aanvraag van {{ lead.name }}{% endblock %}
+
+{% block content %}
+<div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+  <a href="{% url 'lead_list' %}" class="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-tulip">
+    {% icon "arrow-left" "h-4 w-4" %} Terug naar alle aanvragen
+  </a>
+  <span class="badge {{ lead.status_class }}">{{ lead.get_status_display }}</span>
+</div>
+
+<div class="grid gap-6 xl:grid-cols-[1.5fr,1fr]">
+  <div class="space-y-6">
+    <!-- Customer details -->
+    <section class="dash-card overflow-hidden">
+      <div class="flex items-center gap-4 border-b border-line px-5 py-4">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-tulip-50 font-display text-lg font-semibold text-tulip-700">{{ lead.name|first|upper }}</span>
+        <div>
+          <h2 class="font-display text-xl text-ink">{{ lead.name }}</h2>
+          <p class="text-xs text-muted">Ontvangen op {{ lead.created_at|date:"j F Y" }} om {{ lead.created_at|date:"H:i" }}</p>
+        </div>
+      </div>
+      <dl class="grid gap-x-6 gap-y-5 px-5 py-5 sm:grid-cols-2">
+        <div>
+          <dt class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Telefoon</dt>
+          <dd class="mt-1"><a href="tel:{{ lead.phone }}" class="text-sm font-semibold text-ink hover:text-tulip">{{ lead.phone }}</a></dd>
+        </div>
+        <div>
+          <dt class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">E-mail</dt>
+          <dd class="mt-1"><a href="mailto:{{ lead.email }}" class="break-all text-sm font-semibold text-ink hover:text-tulip">{{ lead.email }}</a></dd>
+        </div>
+        <div>
+          <dt class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Adres</dt>
+          <dd class="mt-1 text-sm text-slateink">{{ lead.postal_code }} {{ lead.house_number }}</dd>
+        </div>
+        <div>
+          <dt class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Type schilderwerk</dt>
+          <dd class="mt-1 text-sm text-slateink">{{ lead.service_type_label }}</dd>
+        </div>
+        <div class="sm:col-span-2">
+          <dt class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Toelichting</dt>
+          <dd class="mt-1 whitespace-pre-line text-sm leading-6 text-slateink">{{ lead.message|default:"Geen toelichting gegeven." }}</dd>
+        </div>
+        <div>
+          <dt class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Toestemming</dt>
+          <dd class="mt-1 text-sm text-trust-700">Akkoord op {{ lead.consent_at|date:"j M Y H:i"|default:"—" }}</dd>
+        </div>
+        <div>
+          <dt class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">IP-adres</dt>
+          <dd class="mt-1 text-sm text-slateink">{{ lead.ip_address|default:"Onbekend" }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Photos -->
+    <section class="dash-card overflow-hidden">
+      <div class="flex items-center justify-between border-b border-line px-5 py-4">
+        <div>
+          <h2 class="font-display text-lg text-ink">Foto's van de ruimte</h2>
+          <p class="text-xs text-muted">Privé opgeslagen, alleen zichtbaar in dit beheer</p>
+        </div>
+        <span class="badge bg-canvas text-slateink ring-line">{{ photos|length }} foto{{ photos|length|pluralize:"’s" }}</span>
+      </div>
+      {% if photos %}
+        <div class="grid grid-cols-2 gap-3 p-5 sm:grid-cols-3">
+          {% for photo in photos %}
+            <figure class="group overflow-hidden rounded-xl border border-line">
+              <a href="{% url 'lead_photo' lead.pk photo.pk %}" target="_blank" rel="noopener" class="block aspect-square overflow-hidden bg-canvas">
+                <img src="{% url 'lead_photo' lead.pk photo.pk %}?thumb=1" alt="Foto bij aanvraag van {{ lead.name }}" class="h-full w-full object-cover transition group-hover:scale-105" loading="lazy" decoding="async">
+              </a>
+              <figcaption class="flex items-center justify-between gap-2 px-2.5 py-2">
+                <span class="truncate text-[0.65rem] text-muted">{{ photo.original_name|default:"Foto" }}</span>
+                <a href="{% url 'lead_photo' lead.pk photo.pk %}?download=1" class="text-[0.65rem] font-semibold text-tulip hover:underline">Download</a>
+              </figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="px-5 py-8 text-center text-sm text-muted">Bij deze aanvraag zijn geen foto's geüpload.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- Status & notes -->
+  <aside class="space-y-6">
+    <section class="dash-card p-5">
+      <h2 class="font-display text-lg text-ink">Status bijwerken</h2>
+      <p class="mt-1 text-xs text-muted">Houd bij waar deze aanvraag staat.</p>
+      <form method="post" class="mt-4 space-y-4">
+        {% csrf_token %}
+        <div>
+          <label for="{{ form.status.id_for_label }}" class="form-label">{{ form.status.label }}</label>
+          {{ form.status }}
+          {% for error in form.status.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div>
+          <label for="{{ form.internal_note.id_for_label }}" class="form-label">{{ form.internal_note.label }}</label>
+          {{ form.internal_note }}
+          <p class="form-help">Deze notitie is alleen voor intern gebruik.</p>
+          {% for error in form.internal_note.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Wijzigingen opslaan</button>
+      </form>
+    </section>
+
+    <section class="dash-card p-5">
+      <h2 class="flex items-center gap-2 font-display text-lg text-ink">{% icon "alert" "h-5 w-5 text-tulip" %} Snel contact</h2>
+      <div class="mt-4 grid gap-2">
+        <a href="tel:{{ lead.phone }}" class="btn btn-secondary justify-start">{% icon "phone" "h-4 w-4" %} Bel {{ lead.name }}</a>
+        <a href="mailto:{{ lead.email }}?subject=Uw%20offerteaanvraag%20bij%20{{ site.company_name|urlencode }}" class="btn btn-secondary justify-start">{% icon "mail" "h-4 w-4" %} Stuur een e-mail</a>
+      </div>
+    </section>
+
+    <section class="dash-card p-5">
+      <h2 class="font-display text-lg text-ink">Tijdlijn</h2>
+      <ol class="mt-4 space-y-4 text-sm">
+        <li class="flex gap-3">
+          <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-tulip"></span>
+          <div><p class="font-medium text-ink">Aanvraag ontvangen</p><p class="text-xs text-muted">{{ lead.created_at|date:"j M Y, H:i" }}</p></div>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1 h-2 w-2 shrink-0 rounded-full {% if lead.status != 'nieuw' %}bg-trust{% else %}bg-line{% endif %}"></span>
+          <div><p class="font-medium {% if lead.status != 'nieuw' %}text-ink{% else %}text-muted{% endif %}">In behandeling genomen</p><p class="text-xs text-muted">Status handmatig bijgewerkt</p></div>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1 h-2 w-2 shrink-0 rounded-full {% if lead.status == 'offerte_verstuurd' or lead.status == 'afgerond' %}bg-trust{% else %}bg-line{% endif %}"></span>
+          <div><p class="font-medium {% if lead.status == 'offerte_verstuurd' or lead.status == 'afgerond' %}text-ink{% else %}text-muted{% endif %}">Offerte verstuurd</p></div>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-1 h-2 w-2 shrink-0 rounded-full {% if lead.status == 'afgerond' %}bg-trust{% else %}bg-line{% endif %}"></span>
+          <div><p class="font-medium {% if lead.status == 'afgerond' %}text-ink{% else %}text-muted{% endif %}">Afgerond</p></div>
+        </li>
+      </ol>
+    </section>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+media/
+*.log
+.env
+
+# Node / Tailwind
+node_modules/
+npm-debug.log*
+
+# Editors en OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Tijdelijk
+testout.txt

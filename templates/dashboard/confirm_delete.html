@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% load tulip %}
+
+{% block title %}Verwijderen – {{ site.company_name }}{% endblock %}
+{% block page_heading %}Verwijderen bevestigen{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-lg">
+  <div class="dash-card p-6 text-center sm:p-8">
+    <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-red-50 text-red-600">{% icon "trash" "h-6 w-6" %}</span>
+    <h2 class="mt-4 font-display text-2xl text-ink">Weet u het zeker?</h2>
+    <p class="mt-2 text-sm leading-6 text-muted">{{ delete_message }}</p>
+    <p class="mt-3 rounded-xl bg-canvas px-4 py-3 text-sm font-semibold text-ink">{{ object }}</p>
+    <form method="post" class="mt-6 flex flex-col-reverse justify-center gap-2 sm:flex-row" data-confirm="Dit kan niet ongedaan worden gemaakt. Doorgaan?">
+      {% csrf_token %}
+      <a href="{{ cancel_url }}" class="btn btn-secondary">Annuleren</a>
+      <button type="submit" class="btn bg-red-600 text-white hover:bg-red-700">Definitief verwijderen</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

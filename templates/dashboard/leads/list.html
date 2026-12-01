@@ -1,0 +1,104 @@
+{% extends "dashboard/base.html" %}
+{% load tulip humanize %}
+
+{% block title %}Aanvragen – {{ site.company_name }}{% endblock %}
+{% block page_heading %}Offerteaanvragen{% endblock %}
+
+{% block content %}
+<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <div>
+    <p class="text-sm text-muted">Alle aanvragen die via de website binnenkomen, met status en bijlagen.</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <a href="{% url 'lead_list' %}" class="badge {% if not active_status %}bg-ink text-white ring-ink{% else %}bg-white text-slateink ring-line{% endif %}">Alle ({{ total_count }})</a>
+    <a href="?status=nieuw" class="badge {% if active_status == 'nieuw' %}bg-amber-500 text-white ring-amber-500{% else %}bg-white text-slateink ring-line{% endif %}">Nieuw ({{ status_counts.nieuw }})</a>
+    <a href="?status=behandeling" class="badge {% if active_status == 'behandeling' %}bg-amber-600 text-white ring-amber-600{% else %}bg-white text-slateink ring-line{% endif %}">In behandeling ({{ status_counts.behandeling }})</a>
+    <a href="?status=offerte_verstuurd" class="badge {% if active_status == 'offerte_verstuurd' %}bg-blue-600 text-white ring-blue-600{% else %}bg-white text-slateink ring-line{% endif %}">Offerte verstuurd ({{ status_counts.offerte_verstuurd }})</a>
+    <a href="?status=afgerond" class="badge {% if active_status == 'afgerond' %}bg-trust text-white ring-trust{% else %}bg-white text-slateink ring-line{% endif %}">Afgerond ({{ status_counts.afgerond }})</a>
+  </div>
+</div>
+
+<form method="get" class="mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 sm:flex-row">
+  {% if active_status %}<input type="hidden" name="status" value="{{ active_status }}">{% endif %}
+  <div class="relative flex-1">
+    <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted">{% icon "eye" "h-4 w-4" %}</span>
+    <input type="search" name="q" value="{{ search_query }}" placeholder="Zoek op naam, e-mail, telefoon of postcode" class="form-input pl-9" aria-label="Aanvragen zoeken">
+  </div>
+  <button type="submit" class="btn btn-dark px-5">Zoeken</button>
+  {% if search_query or active_status %}
+    <a href="{% url 'lead_list' %}" class="btn btn-ghost px-4">Wissen</a>
+  {% endif %}
+</form>
+
+<section class="mt-6 overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+  {% if leads %}
+    <div class="hidden overflow-x-auto md:block">
+      <table class="w-full">
+        <thead class="bg-canvas">
+          <tr>
+            <th class="dash-th">Klant</th>
+            <th class="dash-th">Adres</th>
+            <th class="dash-th">Type werk</th>
+            <th class="dash-th">Status</th>
+            <th class="dash-th">Ontvangen</th>
+            <th class="dash-th text-right">Actie</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          {% for lead in leads %}
+            <tr class="transition hover:bg-canvas/70">
+              <td class="dash-td">
+                <a href="{% url 'lead_detail' lead.pk %}" class="font-semibold text-ink hover:text-tulip">{{ lead.name }}</a>
+                <p class="text-xs text-muted">{{ lead.email }}</p>
+              </td>
+              <td class="dash-td">
+                <p class="text-slateink">{{ lead.postal_code }} {{ lead.house_number }}</p>
+                <p class="text-xs text-muted">{{ lead.phone }}</p>
+              </td>
+              <td class="dash-td">
+                <p class="text-xs text-slateink">{{ lead.service_type_label }}</p>
+                {% if lead.photo_count %}<p class="mt-1 inline-flex items-center gap-1 text-[0.65rem] text-muted">{% icon "camera" "h-3 w-3" %} {{ lead.photo_count }} foto{{ lead.photo_count|pluralize:"’s" }}</p>{% endif %}
+              </td>
+              <td class="dash-td"><span class="badge {{ lead.status_class }}">{{ lead.get_status_display }}</span></td>
+              <td class="dash-td">
+                <p class="text-xs text-slateink">{{ lead.created_at|date:"j M Y" }}</p>
+                <p class="text-[0.65rem] text-muted">{{ lead.created_at|naturaltime }}</p>
+              </td>
+              <td class="dash-td text-right">
+                <a href="{% url 'lead_detail' lead.pk %}" class="inline-flex items-center gap-1 text-xs font-semibold text-tulip hover:text-tulip-700">Bekijken {% icon "chevron-right" "h-3.5 w-3.5" %}</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="divide-y divide-line md:hidden">
+      {% for lead in leads %}
+        <a href="{% url 'lead_detail' lead.pk %}" class="block px-4 py-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="truncate text-sm font-semibold text-ink">{{ lead.name }}</p>
+              <p class="truncate text-xs text-muted">{{ lead.postal_code }} {{ lead.house_number }} · {{ lead.phone }}</p>
+            </div>
+            <span class="badge shrink-0 {{ lead.status_class }}">{{ lead.get_status_display }}</span>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[0.65rem] text-muted">
+            <span>{{ lead.service_type_label }}</span>
+            <span>{{ lead.created_at|naturaltime }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+    {% include "dashboard/partials/pagination.html" %}
+  {% else %}
+    <div class="px-5 py-16 text-center">
+      <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-canvas text-muted">{% icon "inbox" "h-7 w-7" %}</span>
+      <p class="mt-4 text-sm font-semibold text-ink">{% if search_query or active_status %}Geen resultaten{% else %}Nog geen aanvragen{% endif %}</p>
+      <p class="mt-1 text-xs text-muted">{% if search_query or active_status %}Probeer een andere zoekterm of status.{% else %}Zodra een bezoeker het offerteformulier verstuurt, verschijnt de aanvraag hier.{% endif %}</p>
+      {% if search_query or active_status %}<a href="{% url 'lead_list' %}" class="btn btn-secondary mt-4 text-xs">Filters wissen</a>{% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

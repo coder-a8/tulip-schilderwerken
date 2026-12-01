@@ -1,0 +1,146 @@
+{% extends "dashboard/base.html" %}
+{% load tulip humanize %}
+
+{% block title %}Overzicht – {{ site.company_name }}{% endblock %}
+{% block page_heading %}Overzicht{% endblock %}
+
+{% block content %}
+<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+  <div>
+    <p class="text-sm text-muted">Goedendag, {{ request.user.get_full_name|default:request.user.username }}. Dit is de stand van zaken.</p>
+  </div>
+  <div class="flex gap-2">
+    <a href="{% url 'lead_list' %}" class="btn btn-secondary text-xs">Alle aanvragen</a>
+    <a href="{% url 'settings' %}" class="btn btn-primary text-xs">{% icon "settings" "h-4 w-4" %} Instellingen</a>
+  </div>
+</div>
+
+<!-- KPI cards ------------------------------------------------------------ -->
+<div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <a href="{% url 'lead_list' %}" class="dash-card group p-5 transition hover:border-tulip-200">
+    <div class="flex items-center justify-between">
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tulip-50 text-tulip">{% icon "inbox" "h-5 w-5" %}</span>
+      <span class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Totaal</span>
+    </div>
+    <p class="mt-4 font-display text-3xl text-ink">{{ total_leads }}</p>
+    <p class="mt-1 text-xs text-muted">Offerteaanvragen</p>
+  </a>
+  <a href="{% url 'lead_list' %}?status=nieuw" class="dash-card group p-5 transition hover:border-tulip-200">
+    <div class="flex items-center justify-between">
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">{% icon "alert" "h-5 w-5" %}</span>
+      <span class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Actie</span>
+    </div>
+    <p class="mt-4 font-display text-3xl text-ink">{{ status_counts.nieuw }}</p>
+    <p class="mt-1 text-xs text-muted">Nieuwe aanvragen</p>
+  </a>
+  <div class="dash-card p-5">
+    <div class="flex items-center justify-between">
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">{% icon "clock" "h-5 w-5" %}</span>
+      <span class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Deze maand</span>
+    </div>
+    <p class="mt-4 font-display text-3xl text-ink">{{ month_count }}</p>
+    <p class="mt-1 text-xs text-muted">Aanvragen in {% now "F" %}</p>
+  </div>
+  <div class="dash-card p-5">
+    <div class="flex items-center justify-between">
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-trust-50 text-trust-700">{% icon "check" "h-5 w-5" %}</span>
+      <span class="text-[0.65rem] font-semibold uppercase tracking-wider text-muted">Afgerond</span>
+    </div>
+    <p class="mt-4 font-display text-3xl text-ink">{{ status_counts.afgerond }}</p>
+    <p class="mt-1 text-xs text-muted">Afgehandelde aanvragen</p>
+  </div>
+</div>
+
+<div class="mt-6 grid gap-6 xl:grid-cols-[1.6fr,1fr]">
+  <!-- Recent leads -------------------------------------------------------- -->
+  <section class="dash-card overflow-hidden">
+    <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
+      <div>
+        <h2 class="font-display text-lg text-ink">Nieuwste aanvragen</h2>
+        <p class="text-xs text-muted">De laatste berichten van bezoekers</p>
+      </div>
+      <a href="{% url 'lead_list' %}" class="text-xs font-semibold text-tulip hover:text-tulip-700">Alles bekijken →</a>
+    </div>
+    {% if latest_leads %}
+      <div class="divide-y divide-line">
+        {% for lead in latest_leads %}
+          <a href="{% url 'lead_detail' lead.pk %}" class="flex items-center gap-4 px-5 py-3.5 transition hover:bg-canvas">
+            <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-canvas text-xs font-bold text-slateink">{{ lead.name|first|upper }}</span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm font-semibold text-ink">{{ lead.name }}</p>
+              <p class="truncate text-xs text-muted">{{ lead.service_type_label }} · {{ lead.postal_code }} {{ lead.house_number }}</p>
+            </div>
+            <div class="hidden text-right sm:block">
+              <span class="badge {{ lead.status_class }}">{{ lead.get_status_display }}</span>
+              <p class="mt-1 text-[0.65rem] text-muted">{{ lead.created_at|naturaltime }}</p>
+            </div>
+            <span class="text-muted sm:hidden">{% icon "chevron-right" "h-4 w-4" %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="px-5 py-12 text-center">
+        <span class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-canvas text-muted">{% icon "inbox" "h-6 w-6" %}</span>
+        <p class="mt-3 text-sm font-medium text-ink">Nog geen aanvragen</p>
+        <p class="mt-1 text-xs text-muted">Nieuwe aanvragen verschijnen hier automatisch.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <div class="space-y-6">
+    <!-- Status breakdown -------------------------------------------------- -->
+    <section class="dash-card p-5">
+      <h2 class="font-display text-lg text-ink">Statusverdeling</h2>
+      <div class="mt-4 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="flex items-center gap-2 text-slateink"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Nieuw</span>
+          <span class="font-semibold text-ink">{{ status_counts.nieuw }}</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="flex items-center gap-2 text-slateink"><span class="h-2 w-2 rounded-full bg-amber-600"></span>In behandeling</span>
+          <span class="font-semibold text-ink">{{ status_counts.behandeling }}</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="flex items-center gap-2 text-slateink"><span class="h-2 w-2 rounded-full bg-blue-500"></span>Offerte verstuurd</span>
+          <span class="font-semibold text-ink">{{ status_counts.offerte_verstuurd }}</span>
+        </div>
+        <div class="flex items-center justify-between text-sm">
+          <span class="flex items-center gap-2 text-slateink"><span class="h-2 w-2 rounded-full bg-trust"></span>Afgerond</span>
+          <span class="font-semibold text-ink">{{ status_counts.afgerond }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Site content ------------------------------------------------------ -->
+    <section class="dash-card p-5">
+      <h2 class="font-display text-lg text-ink">Website-inhoud</h2>
+      <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+        <a href="{% url 'offer_list' %}" class="rounded-xl border border-line p-3 transition hover:border-tulip-200">
+          <p class="font-display text-2xl text-ink">{{ active_offers }}</p>
+          <p class="text-xs text-muted">Actieve aanbiedingen</p>
+        </a>
+        <a href="{% url 'service_list' %}" class="rounded-xl border border-line p-3 transition hover:border-tulip-200">
+          <p class="font-display text-2xl text-ink">{{ service_count }}</p>
+          <p class="text-xs text-muted">Diensten</p>
+        </a>
+        <a href="{% url 'project_list' %}" class="rounded-xl border border-line p-3 transition hover:border-tulip-200">
+          <p class="font-display text-2xl text-ink">{{ project_count }}</p>
+          <p class="text-xs text-muted">Projecten</p>
+        </a>
+        <a href="{% url 'review_list' %}" class="rounded-xl border border-line p-3 transition hover:border-tulip-200">
+          <p class="font-display text-2xl text-ink">{{ review_count }}</p>
+          <p class="text-xs text-muted">Reviews</p>
+        </a>
+        <a href="{% url 'faq_list' %}" class="rounded-xl border border-line p-3 transition hover:border-tulip-200">
+          <p class="font-display text-2xl text-ink">{{ faq_count }}</p>
+          <p class="text-xs text-muted">Vragen</p>
+        </a>
+        <a href="{% url 'settings' %}" class="rounded-xl border border-line p-3 transition hover:border-tulip-200">
+          <p class="font-display text-2xl text-ink">→</p>
+          <p class="text-xs text-muted">Instellingen</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

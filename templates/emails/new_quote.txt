@@ -1,0 +1,17 @@
+Nieuwe offerteaanvraag via tulipschilderwerken.nl
+=================================================
+
+Naam:            {{ quote.name }}
+Telefoon:        {{ quote.phone }}
+E-mail:          {{ quote.email }}
+Postcode:        {{ quote.postal_code }} {{ quote.house_number }}
+Type werk:       {{ quote.service_type_label }}
+Ontvangen:       {{ quote.created_at|date:"j F Y, H:i" }}
+
+Toelichting
+-----------
+{{ quote.message|default:"Geen toelichting gegeven." }}
+
+Foto's: {{ quote.photo_count }}
+Bekijk de aanvraag in het dashboard:
+{{ site_url }}/dashboard/aanvragen/{{ quote.pk }}/

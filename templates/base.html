@@ -1,0 +1,49 @@
+{% load static tulip %}
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ page_title|default:"Tulip Schilderwerken" }}{% endblock %}</title>
+  <meta name="description" content="{{ meta_description|default:site.tagline }}">
+  {% if robots_noindex %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="index, follow">{% endif %}
+  <link rel="canonical" href="{{ canonical|default:site_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.company_name }}">
+  <meta property="og:title" content="{% block og_title %}{{ page_title|default:site.company_name }}{% endblock %}">
+  <meta property="og:description" content="{{ meta_description|default:site.tagline }}">
+  <meta property="og:url" content="{{ canonical|default:site_url }}">
+  <meta property="og:image" content="{% static 'img/og-image.jpg' %}">
+  <meta property="og:locale" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="preload" href="{% static 'fonts/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/fraunces-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="min-h-screen bg-canvas pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-ink lg:pb-0">
+  <a href="#main" class="skip-link">Naar de inhoud</a>
+  {% include "partials/header.html" %}
+  <main id="main">
+    {% if messages %}
+      <div class="container-x pt-4" aria-live="polite">
+        {% for message in messages %}
+          <div class="mb-3 flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800{% elif message.tags == 'success' %}border-trust-100 bg-trust-50 text-trust-700{% else %}border-line bg-white text-slateink{% endif %}">
+            {% icon "check-circle" "mt-0.5 h-4 w-4 shrink-0" %}
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include "partials/footer.html" %}
+  {% include "partials/privacy_dialog.html" %}
+  {% include "partials/mobile_cta.html" %}
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block body_extra %}{% endblock %}
+</body>
+</html>

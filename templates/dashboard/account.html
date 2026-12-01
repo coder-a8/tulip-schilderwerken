@@ -1,0 +1,51 @@
+{% extends "dashboard/base.html" %}
+{% load tulip %}
+
+{% block title %}Mijn account – {{ site.company_name }}{% endblock %}
+{% block page_heading %}Mijn account{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl space-y-6">
+  <section class="dash-card p-5 sm:p-6">
+    <div class="flex items-center gap-4">
+      <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ink font-display text-xl font-semibold text-white">{{ request.user.username|first|upper }}</span>
+      <div>
+        <h2 class="font-display text-xl text-ink">{{ request.user.get_full_name|default:request.user.username }}</h2>
+        <p class="text-sm text-muted">{{ request.user.email|default:"Geen e-mailadres ingesteld" }}</p>
+        <p class="mt-1 text-xs text-muted">Gebruikersnaam: <span class="font-medium text-slateink">{{ request.user.username }}</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash-card p-5 sm:p-6">
+    <h2 class="font-display text-lg text-ink">Wachtwoord wijzigen</h2>
+    <p class="mt-1 text-xs text-muted">Kies een sterk wachtwoord van minimaal 8 tekens dat u niet elders gebruikt.</p>
+
+    {% if form.non_field_errors %}
+      <div class="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" class="mt-5 space-y-4" data-loading-form>
+      {% csrf_token %}
+      {% for field in form %}
+        <div>
+          <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div class="form-help">{{ field.help_text|safe }}</div>{% endif %}
+          {% for error in field.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary" data-submit-button data-loading-text="Opslaan…">Wachtwoord opslaan</button>
+    </form>
+  </section>
+
+  <section class="rounded-2xl border border-tulip-200 bg-tulip-50 p-5 text-tulip-900">
+    <p class="flex items-start gap-2 text-xs leading-5">
+      {% icon "lock" "mt-0.5 h-4 w-4 shrink-0" %}
+      <span>Deel uw wachtwoord nooit met anderen. Gebruik bij voorkeur een wachtwoordmanager en log na gebruik uit, zeker op een gedeelde computer.</span>
+    </p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% load tulip %}
+<footer class="bg-ink text-white">
+  <div class="container-x pb-10 pt-16 lg:pt-20">
+    <div class="grid gap-12 lg:grid-cols-[1.3fr,0.7fr,0.9fr,1fr]">
+      <div>
+        {% include "partials/logo.html" with light=True %}
+        <p class="mt-5 max-w-sm text-sm leading-6 text-white/60">
+          Vakmanschap voor binnen: wanden, plafonds, kozijnen, deuren en trappen.
+          Met zorg geschilderd in Groningen en omgeving.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2 text-[0.7rem] font-semibold">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-white/80">{% icon "shield" "h-3.5 w-3.5 text-trust-100" %} Garantie</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-white/80">{% icon "percent" "h-3.5 w-3.5 text-tulip-200" %} 9% BTW</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-white/80">{% icon "clock" "h-3.5 w-3.5 text-tulip-200" %} Reactie binnen 24 uur</span>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">Navigatie</h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+          <li><a href="{% url 'home' %}#diensten" class="transition hover:text-tulip-200">Diensten</a></li>
+          <li><a href="{% url 'home' %}#aanbiedingen" class="transition hover:text-tulip-200">Aanbiedingen</a></li>
+          <li><a href="{% url 'home' %}#werkwijze" class="transition hover:text-tulip-200">Werkwijze</a></li>
+          <li><a href="{% url 'home' %}#projecten" class="transition hover:text-tulip-200">Projecten</a></li>
+          <li><a href="{% url 'home' %}#faq" class="transition hover:text-tulip-200">Veelgestelde vragen</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">Contact</h2>
+        <ul class="mt-4 space-y-3 text-sm text-white/70">
+          <li>
+            <a href="{{ site.phone_href }}" class="inline-flex items-start gap-2 transition hover:text-tulip-200">
+              {% icon "phone" "mt-0.5 h-4 w-4 shrink-0" %} {{ site.phone }}
+            </a>
+          </li>
+          <li>
+            <a href="{{ site.email_href }}" class="inline-flex items-start gap-2 break-all transition hover:text-tulip-200">
+              {% icon "mail" "mt-0.5 h-4 w-4 shrink-0" %} {{ site.email }}
+            </a>
+          </li>
+          {% if whatsapp_url %}
+            <li>
+              <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="inline-flex items-start gap-2 transition hover:text-tulip-200">
+                {% icon "whatsapp" "mt-0.5 h-4 w-4 shrink-0" %} WhatsApp
+              </a>
+            </li>
+          {% endif %}
+          <li class="flex items-start gap-2">
+            {% icon "pin" "mt-0.5 h-4 w-4 shrink-0" %}
+            <span>{{ site.street }}<br>{{ site.postal_code }} {{ site.city }}</span>
+          </li>
+        </ul>
+        <p class="mt-4 whitespace-pre-line text-xs leading-5 text-white/45">{{ site.opening_hours }}</p>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">Bedrijfsgegevens</h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+          <li>KvK: {{ site.kvk_number|default:"—" }}</li>
+          <li>BTW: {{ site.btw_number|default:"—" }}</li>
+        </ul>
+        <ul class="mt-6 space-y-2.5 text-sm">
+          <li><a href="{% url 'privacy' %}" class="text-white/70 transition hover:text-tulip-200">Privacyverklaring</a></li>
+          <li><a href="{% url 'terms' %}" class="text-white/70 transition hover:text-tulip-200">Algemene voorwaarden</a></li>
+          <li><a href="{% url 'login' %}" class="text-white/40 transition hover:text-white/70">Beheer</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {% now "Y" %} {{ site.company_name }}. Alle rechten voorbehouden.</p>
+      <p>Met zorg geschilderd in Groningen.</p>
+    </div>
+  </div>
+</footer>

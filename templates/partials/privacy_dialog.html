@@ -1,0 +1,19 @@
+{% load tulip %}
+<dialog id="privacy-dialog" class="w-[calc(100%-2rem)] max-w-2xl rounded-3xl border border-line bg-white p-0 text-ink shadow-float">
+  <div class="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
+    <h2 class="font-display text-xl">Privacyverklaring</h2>
+    <button type="button" data-close-privacy class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted hover:bg-canvas hover:text-ink" aria-label="Sluiten">
+      {% icon "x" "h-4 w-4" %}
+    </button>
+  </div>
+  <div class="max-h-[70vh] overflow-y-auto px-6 py-5">
+    <div class="prose-nl text-sm">
+      {% if site.privacy_text %}
+        {{ site.privacy_text|linebreaks }}
+      {% else %}
+        <p>Wij gaan zorgvuldig om met uw persoonsgegevens. Neem contact op via {{ site.email }} voor vragen over privacy.</p>
+      {% endif %}
+    </div>
+    <p class="mt-6 text-xs text-muted">Laatst bijgewerkt door {{ site.company_name }}. Bekijk ook de volledige <a href="{% url 'privacy' %}" class="font-semibold text-tulip underline">privacyverklaring</a>.</p>
+  </div>
+</dialog>

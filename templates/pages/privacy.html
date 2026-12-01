@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load tulip %}
+
+{% block content %}
+<section class="bg-hero-glow py-16 lg:py-20">
+  <div class="container-x max-w-4xl">
+    <p class="eyebrow">{% icon "shield" "h-3.5 w-3.5" %} Privacy</p>
+    <h1 class="mt-3 text-display-md text-ink">Privacyverklaring</h1>
+    <p class="mt-4 text-base leading-7 text-muted">
+      {{ site.company_name }} gaat zorgvuldig om met uw persoonsgegevens. Op deze pagina leest u welke gegevens wij verzamelen, waarom en hoe lang wij ze bewaren.
+    </p>
+
+    <div class="prose-nl mt-10 rounded-3xl border border-line bg-white p-6 shadow-card sm:p-9">
+      {% if site.privacy_text %}
+        {{ site.privacy_text|linebreaks }}
+      {% else %}
+        <h2>Welke gegevens wij verzamelen</h2>
+        <p>Wij verzamelen alleen de gegevens die u zelf aan ons verstrekt via het offerteformulier of in contact met ons:</p>
+        <ul>
+          <li>Naam, telefoonnummer en e-mailadres;</li>
+          <li>Postcode en huisnummer;</li>
+          <li>Het type schilderwerk en uw toelichting;</li>
+          <li>Foto's van de ruimte, als u die vrijwillig uploadt;</li>
+          <li>IP-adres en tijdstip van de aanvraag (alleen voor beveiliging en spampreventie).</li>
+        </ul>
+
+        <h2>Waarom gebruiken wij uw gegevens</h2>
+        <p>Uw gegevens worden uitsluitend gebruikt om uw aanvraag te beoordelen, contact met u op te nemen en een offerte uit te brengen. Wij gebruiken uw gegevens niet voor marketing en verkopen ze niet aan derden.</p>
+
+        <h2>Grondslag en toestemming</h2>
+        <p>Door het offerteformulier te versturen geeft u expliciete toestemming voor het verwerken van uw gegevens ten behoeve van uw aanvraag. Deze toestemming kunt u op elk moment intrekken door contact op te nemen via {{ site.email }}.</p>
+
+        <h2>Bewaartermijn</h2>
+        <p>Wij bewaren aanvragen maximaal 24 maanden, tenzij een opdracht uit de aanvraag voortkomt. In dat geval bewaren wij de gegevens conform de wettelijke administratieplicht (7 jaar). Geüploade foto's verwijderen wij zodra de aanvraag is afgerond.</p>
+
+        <h2>Beveiliging</h2>
+        <p>Foto's worden versleuteld opgeslagen buiten de openbaar toegankelijke map en zijn alleen zichtbaar voor beheerders. Onze website gebruikt beveiligde verbindingen en we beperken toegang tot persoonsgegevens tot wat nodig is.</p>
+
+        <h2>Uw rechten</h2>
+        <p>U heeft het recht om uw gegevens in te zien, te corrigeren, te laten verwijderen of de verwerking te beperken. Stuur hiervoor een bericht naar {{ site.email }}. Wij reageren binnen 30 dagen.</p>
+
+        <h2>Contact</h2>
+        <p>{{ site.company_name }}<br>{{ site.address_display }}<br>{{ site.email }} · {{ site.phone }}<br>KvK: {{ site.kvk_number }}</p>
+      {% endif %}
+    </div>
+
+    <p class="mt-8 text-xs text-muted">
+      Laatst bijgewerkt: {% now "j F Y" %}. Heeft u vragen over deze verklaring? Neem contact met ons op via
+      <a href="{{ site.email_href }}" class="font-semibold text-tulip underline underline-offset-2">{{ site.email }}</a>.
+    </p>
+  </div>
+</section>
+{% endblock %}

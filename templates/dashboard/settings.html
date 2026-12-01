@@ -1,0 +1,115 @@
+{% extends "dashboard/base.html" %}
+{% load tulip %}
+
+{% block title %}Instellingen – {{ site.company_name }}{% endblock %}
+{% block page_heading %}Website-instellingen{% endblock %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="space-y-6" data-loading-form>
+  {% csrf_token %}
+
+  {% if form.errors %}
+    <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+      <p class="font-semibold">Controleer de gemarkeerde velden.</p>
+      <ul class="mt-2 list-disc space-y-1 pl-5 text-xs">
+        {% for field in form %}{% for error in field.errors %}<li>{{ field.label }}: {{ error }}</li>{% endfor %}{% endfor %}
+        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="grid gap-6 xl:grid-cols-[1.55fr,1fr]">
+    <div class="space-y-6">
+      <!-- Company -->
+      <section class="dash-card p-5 sm:p-6">
+        <h2 class="font-display text-lg text-ink">Bedrijfsgegevens</h2>
+        <p class="mt-1 text-xs text-muted">Deze gegevens verschijnen in de header, footer en structured data.</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          {% include "dashboard/partials/field.html" with field=form.company_name %}
+          {% include "dashboard/partials/field.html" with field=form.tagline %}
+          {% include "dashboard/partials/field.html" with field=form.phone %}
+          {% include "dashboard/partials/field.html" with field=form.email %}
+          {% include "dashboard/partials/field.html" with field=form.whatsapp %}
+          {% include "dashboard/partials/field.html" with field=form.opening_hours %}
+          {% include "dashboard/partials/field.html" with field=form.street %}
+          {% include "dashboard/partials/field.html" with field=form.postal_code %}
+          {% include "dashboard/partials/field.html" with field=form.city %}
+          {% include "dashboard/partials/field.html" with field=form.kvk_number %}
+          {% include "dashboard/partials/field.html" with field=form.btw_number %}
+        </div>
+      </section>
+
+      <!-- Hero -->
+      <section class="dash-card p-5 sm:p-6">
+        <h2 class="font-display text-lg text-ink">Hero op de homepage</h2>
+        <p class="mt-1 text-xs text-muted">De eerste indruk met de grote kop, subtekst en afbeelding.</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          {% include "dashboard/partials/field.html" with field=form.hero_kicker %}
+          {% include "dashboard/partials/field.html" with field=form.hero_highlight %}
+          {% include "dashboard/partials/field.html" with field=form.hero_title full=True %}
+          {% include "dashboard/partials/field.html" with field=form.hero_subtitle full=True %}
+        </div>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="{{ form.hero_image.id_for_label }}" class="form-label">{{ form.hero_image.label }}</label>
+            {% if site.hero_image %}
+              <div class="mb-3 overflow-hidden rounded-xl border border-line">
+                <img src="{{ site.hero_image.url }}" alt="{{ site.hero_image_alt }}" class="aspect-[4/3] w-full object-cover" loading="lazy">
+              </div>
+            {% endif %}
+            {{ form.hero_image }}
+            <p class="form-help">Optioneel. JPG, PNG of WebP. Wordt automatisch geoptimaliseerd.</p>
+            {% for error in form.hero_image.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+          </div>
+          {% include "dashboard/partials/field.html" with field=form.hero_image_alt %}
+        </div>
+      </section>
+
+      <!-- Announcement -->
+      <section class="dash-card p-5 sm:p-6">
+        <h2 class="font-display text-lg text-ink">Aankondiging &amp; werkgebied</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          {% include "dashboard/partials/field.html" with field=form.announcement_text %}
+          <div class="flex items-end pb-2">{% include "dashboard/partials/checkbox.html" with field=form.announcement_active %}</div>
+          {% include "dashboard/partials/field.html" with field=form.work_areas full=True %}
+        </div>
+      </section>
+
+      <!-- Legal -->
+      <section class="dash-card p-5 sm:p-6">
+        <h2 class="font-display text-lg text-ink">Juridische teksten</h2>
+        <p class="mt-1 text-xs text-muted">Laat leeg om de standaardteksten te gebruiken. Pas aan waar nodig.</p>
+        <div class="mt-5 space-y-4">
+          {% include "dashboard/partials/field.html" with field=form.privacy_text full=True %}
+          {% include "dashboard/partials/field.html" with field=form.terms_text full=True %}
+        </div>
+      </section>
+    </div>
+
+    <div class="space-y-6">
+      <section class="dash-card p-5 sm:p-6">
+        <h2 class="font-display text-lg text-ink">Reviews &amp; beoordeling</h2>
+        <p class="mt-1 text-xs text-muted">Wordt getoond in de reviewbadge en structured data.</p>
+        <div class="mt-5 space-y-4">
+          {% include "dashboard/partials/field.html" with field=form.google_rating %}
+          {% include "dashboard/partials/field.html" with field=form.google_review_count %}
+        </div>
+      </section>
+
+      <section class="dash-card p-5 sm:p-6">
+        <h2 class="font-display text-lg text-ink">Klaar?</h2>
+        <p class="mt-1 text-xs text-muted">Wijzigingen zijn direct zichtbaar op de website.</p>
+        <button type="submit" class="btn btn-primary mt-4 w-full" data-submit-button data-loading-text="Opslaan…">Instellingen opslaan</button>
+        <a href="{% url 'home' %}" target="_blank" rel="noopener" class="btn btn-secondary mt-2 w-full">{% icon "external" "h-4 w-4" %} Preview website</a>
+      </section>
+
+      <section class="rounded-2xl border border-tulip-200 bg-tulip-50 p-5 text-tulip-900">
+        <p class="flex items-start gap-2 text-xs leading-5">
+          {% icon "alert" "mt-0.5 h-4 w-4 shrink-0" %}
+          <span>Vergeet niet de KvK- en btw-gegevens, adres en telefoonnummer te vervangen door de echte bedrijfsgegevens voordat de website live gaat.</span>
+        </p>
+      </section>
+    </div>
+  </div>
+</form>
+{% endblock %}

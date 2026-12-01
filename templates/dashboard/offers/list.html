@@ -1,0 +1,53 @@
+{% extends "dashboard/base.html" %}
+{% load tulip humanize %}
+
+{% block title %}Aanbiedingen – {{ site.company_name }}{% endblock %}
+{% block page_heading %}Aanbiedingen{% endblock %}
+
+{% block content %}
+<div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+  <p class="max-w-lg text-sm text-muted">Acties en voordelen die op de homepage onder “Voordelig laten schilderen” verschijnen.</p>
+  <a href="{% url 'offer_create' %}" class="btn btn-primary text-xs">{% icon "plus" "h-4 w-4" %} Nieuwe aanbieding</a>
+</div>
+
+{% if offers %}
+  <section class="mt-6 overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
+    <div class="divide-y divide-line">
+      {% for offer in offers %}
+        <div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:p-5">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {% if offer.is_current %}bg-tulip-50 text-tulip{% else %}bg-canvas text-muted{% endif %}">{% icon "tag" "h-5 w-5" %}</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <p class="font-semibold text-ink">{{ offer.title }}</p>
+              <span class="badge {% if offer.is_current %}bg-trust-50 text-trust-700 ring-trust-100{% else %}bg-canvas text-muted ring-line{% endif %}">
+                {% if offer.is_current %}Actief{% else %}Inactief{% endif %}
+              </span>
+              {% if offer.badge %}<span class="badge bg-tulip-50 text-tulip-700 ring-tulip-200">{{ offer.badge }}</span>{% endif %}
+            </div>
+            <p class="mt-1 line-clamp-1 text-xs text-muted">{{ offer.description }}</p>
+            <p class="mt-1 text-[0.65rem] text-muted">
+              {% if offer.valid_until %}Geldig tot {{ offer.valid_until|date:"j M Y" }}{% else %}Geen einddatum{% endif %}
+              · volgorde {{ offer.sort_order }}
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 self-end sm:self-auto">
+            <form method="post" action="{% url 'offer_move' offer.pk 'up' %}">{% csrf_token %}<button type="submit" class="btn btn-ghost h-8 w-8 p-0" aria-label="Omhoog">{% icon "chevron-up" "h-4 w-4" %}</button></form>
+            <form method="post" action="{% url 'offer_move' offer.pk 'down' %}">{% csrf_token %}<button type="submit" class="btn btn-ghost h-8 w-8 p-0" aria-label="Omlaag">{% icon "chevron-down" "h-4 w-4" %}</button></form>
+            <form method="post" action="{% url 'offer_toggle' offer.pk %}">{% csrf_token %}<button type="submit" class="btn btn-ghost h-8 px-2 text-xs">{% if offer.is_active %}Verbergen{% else %}Tonen{% endif %}</button></form>
+            <a href="{% url 'offer_update' offer.pk %}" class="btn btn-secondary h-8 px-3 text-xs">Bewerken</a>
+            <a href="{% url 'offer_delete' offer.pk %}" class="btn btn-ghost h-8 px-2 text-xs text-red-600 hover:bg-red-50">Verwijderen</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% include "dashboard/partials/pagination.html" %}
+  </section>
+{% else %}
+  <div class="mt-6 rounded-2xl border border-dashed border-line bg-white px-5 py-16 text-center">
+    <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-canvas text-muted">{% icon "tag" "h-7 w-7" %}</span>
+    <p class="mt-4 text-sm font-semibold text-ink">Nog geen aanbiedingen</p>
+    <p class="mt-1 text-xs text-muted">Voeg een actie of voordeel toe om bezoekers te overtuigen.</p>
+    <a href="{% url 'offer_create' %}" class="btn btn-primary mt-4 text-xs">Eerste aanbieding maken</a>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "dashboard/base.html" %}
+{% load tulip %}
+
+{% block title %}Diensten – {{ site.company_name }}{% endblock %}
+{% block page_heading %}Diensten{% endblock %}
+
+{% block content %}
+<div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+  <p class="max-w-lg text-sm text-muted">De diensten verschijnen in het blok “Eén team voor uw hele interieur” op de homepage.</p>
+  <a href="{% url 'service_create' %}" class="btn btn-primary text-xs">{% icon "plus" "h-4 w-4" %} Nieuwe dienst</a>
+</div>
+
+{% if services %}
+  <div class="mt-6 grid gap-4 md:grid-cols-2">
+    {% for service in services %}
+      <article class="dash-card p-5">
+        <div class="flex items-start gap-3">
+          <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tulip-50 text-tulip">{% icon service.icon "h-5 w-5" %}</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-display text-lg text-ink">{{ service.title }}</h2>
+              <span class="badge {% if service.is_active %}bg-trust-50 text-trust-700 ring-trust-100{% else %}bg-canvas text-muted ring-line{% endif %}">{% if service.is_active %}Zichtbaar{% else %}Verborgen{% endif %}</span>
+            </div>
+            <p class="mt-1 line-clamp-2 text-xs leading-5 text-muted">{{ service.description }}</p>
+          </div>
+        </div>
+        {% if service.feature_list %}
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            {% for feature in service.feature_list %}
+              <li class="inline-flex items-center gap-1 rounded-full bg-canvas px-2.5 py-1 text-[0.65rem] text-slateink">{% icon "check" "h-3 w-3 text-trust" %} {{ feature }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <div class="mt-4 flex flex-wrap items-center gap-1.5 border-t border-line pt-3">
+          <form method="post" action="{% url 'service_move' service.pk 'up' %}">{% csrf_token %}<button type="submit" class="btn btn-ghost h-8 w-8 p-0" aria-label="Omhoog">{% icon "chevron-up" "h-4 w-4" %}</button></form>
+          <form method="post" action="{% url 'service_move' service.pk 'down' %}">{% csrf_token %}<button type="submit" class="btn btn-ghost h-8 w-8 p-0" aria-label="Omlaag">{% icon "chevron-down" "h-4 w-4" %}</button></form>
+          <form method="post" action="{% url 'service_toggle' service.pk %}">{% csrf_token %}<button type="submit" class="btn btn-ghost h-8 px-2 text-xs">{% if service.is_active %}Verbergen{% else %}Tonen{% endif %}</button></form>
+          <a href="{% url 'service_update' service.pk %}" class="btn btn-secondary ml-auto h-8 px-3 text-xs">Bewerken</a>
+          <a href="{% url 'service_delete' service.pk %}" class="btn btn-ghost h-8 px-2 text-xs text-red-600 hover:bg-red-50">Verwijderen</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% include "dashboard/partials/pagination.html" %}
+{% else %}
+  <div class="mt-6 rounded-2xl border border-dashed border-line bg-white px-5 py-16 text-center">
+    <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-canvas text-muted">{% icon "roller" "h-7 w-7" %}</span>
+    <p class="mt-4 text-sm font-semibold text-ink">Nog geen diensten</p>
+    <p class="mt-1 text-xs text-muted">Voeg minimaal vier diensten toe voor een complete homepage.</p>
+    <a href="{% url 'service_create' %}" class="btn btn-primary mt-4 text-xs">Eerste dienst maken</a>
+  </div>
+{% endif %}
+{% endblock %}

@@ -9,6 +9,7 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 
 from dashboard.forms import StyledAuthenticationForm, StyledPasswordChangeForm
+from core.models import SiteSettings
 
 LOGIN_MAX_ATTEMPTS = 5
 LOGIN_LOCKOUT_SECONDS = 15 * 60
@@ -30,6 +31,11 @@ class ThrottledLoginView(auth_views.LoginView):
             )
             return self.render_to_response(self.get_context_data(form=form))
         return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["site"] = SiteSettings.get_solo()
+        return context
 
     def form_invalid(self, form):
         attempts = cache.get(self.attempt_key, 0) + 1

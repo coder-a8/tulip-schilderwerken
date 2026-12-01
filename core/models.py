@@ -4,6 +4,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from core.constants import (
     ICON_CHOICES,
@@ -307,10 +308,10 @@ class FAQ(TimeStampedModel):
 
 class QuoteRequest(TimeStampedModel):
     class Status(models.TextChoices):
-        NEW = "nieuw", "Nieuw"
-        IN_PROGRESS = "behandeling", "In behandeling"
-        QUOTE_SENT = "offerte_verstuurd", "Offerte verstuurd"
-        DONE = "afgerond", "Afgerond"
+        NEW = "nieuw", _("Nieuw")
+        IN_PROGRESS = "behandeling", _("In behandeling")
+        QUOTE_SENT = "offerte_verstuurd", _("Offerte verstuurd")
+        DONE = "afgerond", _("Afgerond")
 
     name = models.CharField("naam", max_length=120)
     phone = models.CharField("telefoonnummer", max_length=40)

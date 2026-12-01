@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Tulip Schilderwerken\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+# --- Dashboard navigatie -------------------------------------------------
+msgid "Beheer"
+msgstr "الإدارة"
+
+msgid "Overzicht"
+msgstr "نظرة عامة"
+
+msgid "Aanvragen"
+msgstr "الطلبات"
+
+msgid "Aanbiedingen"
+msgstr "العروض"
+
+msgid "Diensten"
+msgstr "الخدمات"
+
+msgid "Projecten"
+msgstr "المشاريع"
+
+msgid "Reviews"
+msgstr "التقييمات"
+
+msgid "Veelgestelde vragen"
+msgstr "الأسئلة الشائعة"
+
+msgid "Beheeromgeving"
+msgstr "لوحة التحكم"
+
+msgid "Instellingen"
+msgstr "الإعدادات"
+
+msgid "Mijn account"
+msgstr "حسابي"
+
+msgid "Bekijk website"
+msgstr "عرض الموقع"
+
+msgid "Uitloggen"
+msgstr "تسجيل الخروج"
+
+msgid "Beheernavigatie"
+msgstr "تنقل الإدارة"
+
+msgid "Menu openen"
+msgstr "فتح القائمة"
+
+msgid "Melding sluiten"
+msgstr "إغلاق الإشعار"
+
+msgid "openstaand"
+msgstr "مفتوح"
+
+# --- Statussen -----------------------------------------------------------
+msgid "Nieuw"
+msgstr "جديد"
+
+msgid "In behandeling"
+msgstr "قيد المعالجة"
+
+msgid "Offerte verstuurd"
+msgstr "تم إرسال العرض"
+
+msgid "Afgerond"
+msgstr "مكتمل"
+
+# --- Soorten schilderwerk ------------------------------------------------
+msgid "Binnenschilderwerk"
+msgstr "دهان الداخل"
+
+msgid "Buitenschilderwerk"
+msgstr "دهان الخارج"
+
+msgid "Behangen"
+msgstr "ورق الحائط"
+
+msgid "Houtrot herstel"
+msgstr "معالجة تعفن الخشب"
+
+msgid "Spuitwerk (latex spuiten)"
+msgstr "رش (بخاخ اللاتكس)"
+
+msgid "Anders / weet ik nog niet"
+msgstr "غير ذلك / لست متأكد"
+
+# --- Icoonkeuzes ---------------------------------------------------------
+msgid "Wanden & plafonds"
+msgstr "الجدران والأسقف"
+
+msgid "Kozijnen, deuren & trappen"
+msgstr "النوافذ والأبواب والسلالم"
+
+msgid "Voorbereiding & herstel"
+msgstr "التحضير والإصلاح"
+
+msgid "Kleur- & materiaaladvies"
+msgstr "الاستشارة حول الألوان والمواد"
+
+msgid "Verfroller"
+msgstr "فرشاة الدهان"
+
+msgid "Garantie / kwaliteit"
+msgstr "ضمان / جودة"
+
+# --- Reviewbronnen -------------------------------------------------------
+msgid "Google"
+msgstr "Google"
+
+msgid "Werkspot"
+msgstr "Werkspot"
+
+msgid "Facebook"
+msgstr "Facebook"
+
+msgid "Eigen klant"
+msgstr "عميل خاص"
+
+# --- Inloggen ------------------------------------------------------------
+msgid "Inloggen"
+msgstr "تسجيل الدخول"
+
+msgid "Inloggen op het beheer"
+msgstr "تسجيل الدخول للإدارة"
+
+msgid "Welkom terug"
+msgstr "مرحبًا بعودتك"
+
+msgid "Gebruik uw beheerdersaccount om verder te gaan."
+msgstr "استخدم حساب المسؤول للمتابعة."
+
+msgid "Alles voor uw schilderbedrijf op één plek."
+msgstr "كل ما يحتاجه نشاط الدهان الخاص بك في مكان واحد."
+
+msgid "Beheer aanvragen, aanbiedingen, projecten en inhoud van de website. Eenvoudig, overzichtelijk en altijd actueel."
+msgstr "إدارة الطلبات والعروض والمشاريع ومحتوى الموقع. بسهولة ووضوح وبدون تأخير."
+
+msgid "Offerteaanvragen direct bijhouden"
+msgstr "متابعة طلبات العروض مباشرةً"
+
+msgid "Projectfoto's en reviews beheren"
+msgstr "إدارة صور المشاريع والتقييمات"
+
+msgid "Website-instellingen aanpassen"
+msgstr "تعديل إعدادات الموقع"
+
+msgid "Even Controleren…"
+msgstr "جارٍ التحقق…"
+
+msgid "Alle aanvragen en klantgegevens zijn privé. Dit beheer is alleen toegankelijk voor bevoegde medewerkers."
+msgstr "جميع الطلبات وبيانات العملاء خاصة. هذه الإدارة متاحة فقط للموظفين المخوّلين."
+
+msgid "Terug naar de website"
+msgstr "العودة إلى الموقع"
+
+msgid "Mijn account"
+msgstr "حسابي"

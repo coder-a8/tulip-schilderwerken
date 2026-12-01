@@ -1,33 +1,35 @@
+from django.utils.translation import gettext_lazy as _
+
 SERVICE_TYPES = [
-    ("binnen", "Binnenschilderwerk"),
-    ("buiten", "Buitenschilderwerk"),
-    ("behang", "Behangen"),
-    ("houtrot", "Houtrot herstel"),
-    ("spuitwerk", "Spuitwerk (latex spuiten)"),
-    ("anders", "Anders / weet ik nog niet"),
+    ("binnen", _("Binnenschilderwerk")),
+    ("buiten", _("Buitenschilderwerk")),
+    ("behang", _("Behangen")),
+    ("houtrot", _("Houtrot herstel")),
+    ("spuitwerk", _("Spuitwerk (latex spuiten)")),
+    ("anders", _("Anders / weet ik nog niet")),
 ]
 
 ICON_CHOICES = [
-    ("walls", "Wanden & plafonds"),
-    ("doors", "Kozijnen, deuren & trappen"),
-    ("prep", "Voorbereiding & herstel"),
-    ("advice", "Kleur- & materiaaladvies"),
-    ("roller", "Verfroller"),
-    ("shield", "Garantie / kwaliteit"),
+    ("walls", _("Wanden & plafonds")),
+    ("doors", _("Kozijnen, deuren & trappen")),
+    ("prep", _("Voorbereiding & herstel")),
+    ("advice", _("Kleur- & materiaaladvies")),
+    ("roller", _("Verfroller")),
+    ("shield", _("Garantie / kwaliteit")),
 ]
 
 REVIEW_SOURCES = [
-    ("Google", "Google"),
-    ("Werkspot", "Werkspot"),
-    ("Facebook", "Facebook"),
-    ("Eigen klant", "Eigen klant"),
+    ("Google", _("Google")),
+    ("Werkspot", _("Werkspot")),
+    ("Facebook", _("Facebook")),
+    ("Eigen klant", _("Eigen klant")),
 ]
 
 QUOTE_STATUSES = [
-    ("nieuw", "Nieuw"),
-    ("behandeling", "In behandeling"),
-    ("offerte_verstuurd", "Offerte verstuurd"),
-    ("afgerond", "Afgerond"),
+    ("nieuw", _("Nieuw")),
+    ("behandeling", _("In behandeling")),
+    ("offerte_verstuurd", _("Offerte verstuurd")),
+    ("afgerond", _("Afgerond")),
 ]
 
 STATUS_CLASSES = {

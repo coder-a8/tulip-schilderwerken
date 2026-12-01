@@ -1,12 +1,13 @@
+{% load i18n %}
 {% load static tulip %}
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="{{ LANGUAGE_CODE|default:'ar' }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0F172A">
-  <title>Inloggen – {{ site.company_name }} Beheer</title>
+  <title>{% trans "Inloggen" %} – {{ site.company_name }} {% trans "Beheer" %}</title>
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="preload" href="{% static 'fonts/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
@@ -20,13 +21,13 @@
         {% include "partials/logo.html" with light=True %}
       </div>
       <div class="relative max-w-lg">
-        <p class="eyebrow eyebrow-dark">Beheeromgeving</p>
-        <h1 class="mt-4 font-display text-4xl leading-tight text-white">Alles voor uw schilderbedrijf op één plek.</h1>
-        <p class="mt-5 text-base leading-7 text-white/60">Beheer aanvragen, aanbiedingen, projecten en inhoud van de website. Eenvoudig, overzichtelijk en altijd actueel.</p>
+        <p class="eyebrow eyebrow-dark">{% trans "Beheeromgeving" %}</p>
+        <h1 class="mt-4 font-display text-4xl leading-tight text-white">{% trans "Alles voor uw schilderbedrijf op één plek." %}</h1>
+        <p class="mt-5 text-base leading-7 text-white/60">{% trans "Beheer aanvragen, aanbiedingen, projecten en inhoud van de website. Eenvoudig, overzichtelijk en altijd actueel." %}</p>
         <ul class="mt-9 space-y-4 text-sm text-white/70">
-          <li class="flex items-center gap-3">{% icon "inbox" "h-5 w-5 text-tulip-200" %} Offerteaanvragen direct bijhouden</li>
-          <li class="flex items-center gap-3">{% icon "image" "h-5 w-5 text-tulip-200" %} Projectfoto's en reviews beheren</li>
-          <li class="flex items-center gap-3">{% icon "settings" "h-5 w-5 text-tulip-200" %} Website-instellingen aanpassen</li>
+          <li class="flex items-center gap-3">{% icon "inbox" "h-5 w-5 text-tulip-200" %} {% trans "Offerteaanvragen direct bijhouden" %}</li>
+          <li class="flex items-center gap-3">{% icon "image" "h-5 w-5 text-tulip-200" %} {% trans "Projectfoto's en reviews beheren" %}</li>
+          <li class="flex items-center gap-3">{% icon "settings" "h-5 w-5 text-tulip-200" %} {% trans "Website-instellingen aanpassen" %}</li>
         </ul>
       </div>
       <p class="relative text-xs text-white/35">&copy; {% now "Y" %} {{ site.company_name }}</p>
@@ -36,9 +37,9 @@
       <div class="w-full max-w-md">
         <div class="lg:hidden">{% include "partials/logo.html" %}</div>
         <div class="mt-10 lg:mt-0">
-          <p class="eyebrow">Welkom terug</p>
-          <h2 class="mt-3 text-display-md text-ink">Inloggen op het beheer</h2>
-          <p class="mt-2 text-sm text-muted">Gebruik uw beheerdersaccount om verder te gaan.</p>
+          <p class="eyebrow">{% trans "Welkom terug" %}</p>
+          <h2 class="mt-3 text-display-md text-ink">{% trans "Inloggen op het beheer" %}</h2>
+          <p class="mt-2 text-sm text-muted">{% trans "Gebruik uw beheerdersaccount om verder te gaan." %}</p>
         </div>
 
         {% if form.non_field_errors %}
@@ -59,20 +60,20 @@
             {{ form.password }}
             {% for error in form.password.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
           </div>
-          <button type="submit" data-submit-button data-loading-text="Even Controleren…" class="btn btn-primary btn-lg w-full">
-            Inloggen {% icon "arrow-right" "h-4 w-4" %}
+          <button type="submit" data-submit-button data-loading-text="{% trans 'Even Controleren…' %}" class="btn btn-primary btn-lg w-full">
+            {% trans "Inloggen" %} {% icon "arrow-right" "h-4 w-4" %}
           </button>
         </form>
 
         <div class="mt-8 rounded-2xl border border-line bg-white p-4">
           <p class="flex items-start gap-2 text-xs leading-5 text-muted">
             {% icon "lock" "mt-0.5 h-4 w-4 shrink-0 text-tulip" %}
-            <span>Alle aanvragen en klantgegevens zijn privé. Dit beheer is alleen toegankelijk voor bevoegde medewerkers.</span>
+            <span>{% trans "Alle aanvragen en klantgegevens zijn privé. Dit beheer is alleen toegankelijk voor bevoegde medewerkers." %}</span>
           </p>
         </div>
 
         <a href="{% url 'home' %}" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-tulip">
-          {% icon "arrow-left" "h-4 w-4" %} Terug naar de website
+          {% icon "arrow-left" "h-4 w-4" %} {% trans "Terug naar de website" %}
         </a>
       </div>
     </section>

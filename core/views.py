@@ -20,6 +20,11 @@ def _client_ip(request):
     return request.META.get("REMOTE_ADDR") or None
 
 
+def healthz(request):
+    """Lichtgewicht healthcheck voor Render en uptime-monitors."""
+    return HttpResponse("ok", content_type="text/plain")
+
+
 def _absolute(path):
     if not path:
         return ""

@@ -1,0 +1,38 @@
+# Render Blueprint voor een gratis testomgeving.
+#
+# Let op: het gratis plan heeft geen permanente schijf. Uploads worden bij
+# iedere herstart opnieuw uit seed_assets opgebouwd; de database (Postgres)
+# blijft bewaard. Zie README.md, sectie "Deploy op Render".
+services:
+  - type: web
+    name: tulip-schilderwerken
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: bash scripts/render_start.sh
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.1
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_SECURE_SSL
+        value: "1"
+      - key: DJANGO_SERVE_MEDIA
+        value: "1"
+      - key: DJANGO_ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tulip-schilderwerken-db
+          property: connectionString
+
+databases:
+  - name: tulip-schilderwerken-db
+    plan: free
+    region: frankfurt
+    databaseName: tulip
+    user: tulip

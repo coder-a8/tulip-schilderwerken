@@ -414,8 +414,8 @@ class Command(BaseCommand):
                 self._seed_leads(reset=options["reset_leads"])
 
         self.stdout.write(self.style.SUCCESS("Demo-inhoud is geplaatst."))
-        self.stdout.write("  Website:   http://127.0.0.1:8000/")
-        self.stdout.write("  Dashboard: http://127.0.0.1:8000/login/")
+        self.stdout.write(f"  Website:   {settings.SITE_URL}/")
+        self.stdout.write(f"  Dashboard: {settings.SITE_URL}/login/")
         self.stdout.write("  Account:   admin")
         self.stdout.write(f"  Wachtwoord: {options['password']} (alleen bij eerste aanmaak)")
 
@@ -529,6 +529,11 @@ class Command(BaseCommand):
         if reset:
             QuotePhoto.objects.all().delete()
             QuoteRequest.objects.all().delete()
+        elif QuoteRequest.objects.exists():
+            self.stdout.write(
+                "  Bestaande aanvragen gevonden; demo-aanvragen niet opnieuw toegevoegd."
+            )
+            return
 
         allowed = {value for value, _label in SERVICE_TYPES}
         for data in DEMO_LEADS:

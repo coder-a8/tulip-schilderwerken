@@ -237,6 +237,58 @@ gebruiken.
 
 ---
 
+## Deploy op Render (gratis testomgeving)
+
+Het project is voorbereid op een gratis Render-webservice met een gratis
+Render Postgres-database. Er staat een kant-en-klare `render.yaml` in de root.
+
+### Snelste route: Blueprint
+
+1. Push de code naar GitHub (de repository moet bereikbaar zijn voor Render).
+2. Ga in het Render Dashboard naar **New → Blueprint**.
+3. Kies de repository. Render leest `render.yaml` en maakt zowel de website
+   als de database aan.
+4. Vul bij de eerste deploy het env-var `DJANGO_ADMIN_PASSWORD` in met een
+   sterk wachtwoord. `DJANGO_SECRET_KEY` wordt automatisch gegenereerd.
+5. Wacht tot de deploy klaar is en open de `.onrender.com`-URL.
+
+### Handmatige route
+
+- **Webservice**: Python, build command
+  `pip install -r requirements.txt && python manage.py collectstatic --noinput`,
+  start command `bash scripts/render_start.sh`.
+- **Database**: maak een Postgres-database aan en koppel de interne
+  connection string aan de webservice als `DATABASE_URL`.
+- **Env-vars**: `DJANGO_DEBUG=0`, `DJANGO_SECURE_SSL=1`,
+  `DJANGO_SERVE_MEDIA=1`, `DJANGO_SECRET_KEY=<lang en willekeurig>`,
+  `DJANGO_ADMIN_PASSWORD=<sterk wachtwoord>` en `PYTHON_VERSION=3.12.1`.
+
+### Wat u moet weten over het gratis plan
+
+- De service slaapt na 15 minuten inactiviteit. Het eerste bezoek daarna kan
+  ongeveer een minuut duren.
+- Er is **geen permanente schijf**. Openbare uploads worden bij iedere
+  herstart opnieuw uit `seed_assets/` opgebouwd. Wijzigingen die u via het
+  dashboard aan afbeeldingen maakt, blijven dus niet bewaard.
+- De Postgres-database blijft wel bewaard, inclusief offerteaanvragen.
+- Gratis Postgres-databases van Render verlopen na 30 dagen. Voor een
+  langdurige omgeving is een betaald plan of externe database nodig.
+- Het startscript (`scripts/render_start.sh`) voert automatisch `migrate` en
+  `ensure_demo` uit. `ensure_demo` vult alleen wanneer de database of media-map
+  leeg is, zodat bestaande aanvragen niet worden overschreven.
+
+### Lokaal testen met productie-instellingen
+
+```powershell
+$env:DJANGO_DEBUG = "0"
+$env:DJANGO_SECRET_KEY = "een-lange-willekeurige-waarde-voor-lokaal-testen"
+$env:DJANGO_SERVE_MEDIA = "1"
+python manage.py collectstatic --noinput
+python manage.py runserver
+```
+
+---
+
 ## Technische notities
 
 - **Tailwind** wordt lokaal gecompileerd en geminificeerd; er is geen CDN.
